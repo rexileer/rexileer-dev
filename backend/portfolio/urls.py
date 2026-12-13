@@ -1,3 +1,5 @@
+from core.editions import LANGUAGES, serve_edition
+from core.language_preference import language_region, localized_home
 from core.views import (
     robots_txt,
     serve_asset,
@@ -13,6 +15,7 @@ urlpatterns = [
     path("_case-demo/", include("rexileer_case_demos.urls")),
     path("admin/", admin.site.urls),
     path("api/site-data/", site_data),
+    path("api/language-region/", language_region, name="language-region"),
     path("api/events/", site_event),
     path("sitemap.xml", sitemap),
     path("robots.txt", robots_txt),
@@ -30,8 +33,14 @@ urlpatterns = [
     path("en/projects/<slug:slug>/", serve_site, {"lang": "en"}),
     path("en/work/", serve_site, {"lang": "en"}),
     re_path(r"^assets/(?P<path>.+)$", serve_asset),
-    path("", serve_site, {"path": "index.html"}),
+    path("", localized_home(serve_site), {"path": "index.html"}),
     re_path(r"^(?P<path>styles\.css|script\.js)$", serve_site),
 ]
+
+for locale in LANGUAGES:
+    urlpatterns += [
+        path(f"{locale}/", serve_edition, {"locale": locale}),
+        path(f"{locale}/projects/<slug:slug>/", serve_edition, {"locale": locale}),
+    ]
 
 handler404 = "core.views.not_found"

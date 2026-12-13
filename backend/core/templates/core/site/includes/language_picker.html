@@ -1,0 +1,18 @@
+<div class="edition-picker" role="group" aria-label="{{ picker.label }}" data-edition-picker>
+  {% for tag, name, url in picker.full %}
+    <a class="edition-main{% if tag != lang %} language-toggle{% endif %}" lang="{{ tag }}" data-choose-language="{{ tag }}" href="{% if tag == 'ru' and url == '/' %}/?lang=ru{% else %}{{ url }}{% endif %}" aria-label="{{ name }}"{% if lang == tag %} aria-current="page"{% endif %}>{{ tag|upper }}</a>
+  {% endfor %}
+  <details>
+    <summary aria-label="{{ picker.label }}: {{ picker.short }}">
+      {% if lang == 'ru' or lang == 'en' %}
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      {% else %}{{ picker.short }}{% endif %}<span aria-hidden="true">▾</span>
+    </summary>
+    <div class="edition-options">
+      {% if picker.home_label %}<p>{{ picker.home_label }}</p>{% endif %}
+      {% for tag, name, url in picker.editions %}
+        <a lang="{{ tag }}" data-choose-language="{{ tag|lower }}" href="{{ url }}"{% if lang == tag %} aria-current="page"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </div>
+  </details>
+</div>

@@ -1,0 +1,15 @@
+{% load language_suggestion %}
+{% language_prompt_data picker lang as prompt %}
+{% if picker %}
+  {% if prompt %}
+  <div class="edition-suggestion" hidden
+       data-language-suggestion data-current-language="{{ prompt.code }}"
+       data-language-links="{{ prompt.links }}" data-country-url="{{ prompt.country_url }}"
+       data-message-language="{{ prompt.language }}" data-message-region="{{ prompt.region }}"
+       data-message-network="{{ prompt.network }}" data-keep-language="{{ prompt.keep }}">
+    <span role="status" data-language-message></span>
+    <a class="btn btn-ghost" data-language-accept></a>
+    <button class="btn btn-ghost" type="button" data-language-dismiss>{{ prompt.dismiss }}</button>
+  </div>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,64 @@
+{
+  "locale": "fr",
+  "lang": "fr",
+  "lang_name": "Français",
+  "nav": {
+    "cases": "Projets",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Moins de tâches manuelles.",
+    "body": "Je développe des applications web, je relie votre CRM à vos autres outils et j’intègre l’IA à vos processus métier. Je peux partir de zéro ou faire évoluer vos applications existantes.",
+    "cta": "Parler de mon projet"
+  },
+  "sections": {
+    "services_title": "Comment puis-je vous aider ?",
+    "cases_title": "Quelques réalisations",
+    "contact_title": "Parlons de votre projet",
+    "contact_body": "Décrivez votre besoin, le résultat souhaité et vos contraintes. Pour un projet existant, ajoutez un lien et précisez ce qui bloque. Je vous proposerai une méthode de chiffrage ou, si nécessaire, un audit payant du code.",
+    "email_cta": "M’écrire par e-mail",
+    "telegram_cta": "M’écrire sur Telegram",
+    "back": "Retour aux projets",
+    "problem": "Le besoin",
+    "solution": "La solution"
+  },
+  "services": [
+    {
+      "title": "Développement backend en Python",
+      "body": "Je crée des API avec Django ou FastAPI et les relie à votre CRM et à vos autres services. J’ajoute aussi des fonctionnalités à vos applications et corrige les erreurs."
+    },
+    {
+      "title": "Bots Telegram",
+      "body": "J’intègre catalogues, paiements et abonnements aux bots Telegram. Votre équipe dispose d’une interface d’administration pour les gérer."
+    },
+    {
+      "title": "Collecte et traitement des données",
+      "body": "J’automatise la collecte régulière de données sur le web, dans Telegram et via des API. Le traitement en arrière-plan filtre les données et harmonise les formats."
+    },
+    {
+      "title": "IA et recherche documentaire",
+      "body": "Je relie l’IA à votre CRM pour évaluer les demandes et préparer des réponses à partir de votre catalogue et de vos documents internes."
+    }
+  ],
+  "cases": {
+    "meatbot-production-crm": {
+      "title": "MeatBot : un CRM pour la production",
+      "summary": "Le bureau et l’atelier suivent chaque lot dans le même outil, de la matière première au produit fini.",
+      "problem": "Dans une entreprise de transformation de la viande, les équipes devaient pouvoir retrouver les opérations, photos et documents d’un lot sans recouper plusieurs tableaux et fils de discussion.",
+      "solution": "J’ai développé un CRM sous Django pour le bureau et une interface sur tablette pour l’atelier. Les deux partagent la même base de données. Chaque opération est rattachée à un lot, avec ses photos et ses documents stockés dans MinIO."
+    },
+    "priceflow-ai": {
+      "title": "PriceFlow AI : comparer les tarifs fournisseurs",
+      "summary": "L’application regroupe les tarifs Excel dans un catalogue commun et rapproche les articles des lignes de devis.",
+      "problem": "Chaque fournisseur utilisait un format Excel différent. À chaque mise à jour, il fallait retravailler les fichiers à la main pour comparer les prix.",
+      "solution": "J’ai créé un aperçu des fichiers pour associer les colonnes aux champs du catalogue avant l’import. Le traitement en arrière-plan signale les erreurs ligne par ligne. L’équipe peut corriger les correspondances automatiques et retrouver le fichier d’origine de chaque article."
+    },
+    "ai-consultant-bitrix-rag": {
+      "title": "Assistant IA pour Bitrix24",
+      "summary": "L’assistant prépare des réponses aux clients dans Bitrix24 à partir du catalogue et des documents de l’entreprise.",
+      "problem": "L’équipe voulait automatiser les réponses aux clients tout en s’appuyant sur des sources vérifiées pour les prix et les caractéristiques des produits.",
+      "solution": "J’ai relié Bitrix24 à un moteur de recherche qui consulte le catalogue et les documents DOCX et XLSX pour préparer les réponses. Les demandes sont traitées en arrière-plan avec Redis et RQ. L’équipe gère les sources, les conversations et les commandes dans une même interface."
+    }
+  }
+}

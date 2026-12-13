@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="/assets/fonts/fonts.css?v={{ asset_version }}" />
     <link rel="stylesheet" href="/styles.css?v={{ asset_version }}" />
     <script src="/script.js?v={{ asset_version }}" defer></script>
-    {% block extra_scripts %}{% endblock %}
+    {% if picker %}{% include 'core/site/includes/edition_assets.html' %}{% endif %}{% block extra_scripts %}{% endblock %}
     {% if schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endif %}
   </head>
   <body{% block body_attributes %}{% endblock %}>
@@ -47,11 +47,11 @@
         <a href="#contact">{{ ui.contact }}</a>
       </nav>
       <div class="header-actions">
-        <a class="language-toggle" href="{{ language_url }}" lang="{% if lang == 'en' %}ru{% else %}en{% endif %}" aria-label="{% if lang == 'en' %}Русская версия{% else %}English version{% endif %}">{% if lang == 'en' %}RU{% else %}EN{% endif %}</a>
+        {% if picker %}{% include 'core/site/includes/language_picker.html' %}{% else %}<a class="language-toggle" href="{{ language_url }}" lang="{% if lang == 'en' %}ru{% else %}en{% endif %}" aria-label="{% if lang == 'en' %}Русская версия{% else %}English version{% endif %}">{% if lang == 'en' %}RU{% else %}EN{% endif %}</a>{% endif %}
         <a class="header-cta" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="header">{{ ui.discuss }} <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">{{ ui.menu }}</span></button>
       </div>
-    </header>
+    </header>{% if picker %}{% include 'core/site/includes/language_suggestion.html' %}{% endif %}
     <main id="app" tabindex="-1"{% block main_attributes %}{% endblock %}>{% block content %}{% endblock %}</main>
     <footer class="site-footer">
       <a class="brand footer-brand" href="{{ home_url }}"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">rexileer<span>.dev</span></span></a>

@@ -1,0 +1,64 @@
+{
+  "locale": "es",
+  "lang": "es",
+  "lang_name": "Español",
+  "nav": {
+    "cases": "Proyectos",
+    "services": "Servicios",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Menos tareas manuales.",
+    "body": "Desarrollo aplicaciones web, conecto tu CRM con otros sistemas e integro la IA en tus procesos. Puedo empezar desde cero o trabajar con lo que ya usas.",
+    "cta": "Hablemos de tu proyecto"
+  },
+  "sections": {
+    "services_title": "¿En qué puedo ayudarte?",
+    "cases_title": "Proyectos destacados",
+    "contact_title": "Cuéntame qué necesitas",
+    "contact_body": "¿Qué resultado buscas y qué límites hay que tener en cuenta? Si ya tienes un proyecto, envíame el enlace y explícame qué falla. Si hace falta revisar el código para estimar el trabajo, acordaremos antes el alcance y el precio de la revisión.",
+    "email_cta": "Escríbeme por correo",
+    "telegram_cta": "Escríbeme por Telegram",
+    "back": "Volver a los proyectos",
+    "problem": "El problema",
+    "solution": "La solución"
+  },
+  "services": [
+    {
+      "title": "Backend en Python",
+      "body": "Desarrollo servicios, API e integraciones con Django y FastAPI. También corrijo fallos en sistemas existentes."
+    },
+    {
+      "title": "Bots de Telegram",
+      "body": "Creo bots para gestionar pagos, suscripciones, catálogos y tareas del equipo. Los conecto con el backend y un panel de administración."
+    },
+    {
+      "title": "Extracción de datos y automatización",
+      "body": "Automatizo la recopilación de datos de sitios web, Telegram y API. Los proceso en segundo plano, los filtro y unifico su formato."
+    },
+    {
+      "title": "Integraciones de IA y RAG",
+      "body": "Conecto modelos de IA con tu CRM y tus bases de conocimiento para buscar información en documentos, preparar respuestas y evaluar solicitudes."
+    }
+  ],
+  "cases": {
+    "meatbot-production-crm": {
+      "title": "MeatBot: CRM para producción",
+      "summary": "La oficina y la planta comparten el historial de cada lote, desde la materia prima hasta el producto final.",
+      "problem": "Ambos equipos necesitaban registrar las operaciones de producción y saber qué materiales y documentos correspondían a cada lote.",
+      "solution": "Desarrollé un CRM en Django con una interfaz para tabletas que guía al personal de planta paso a paso. Cada operación queda vinculada al lote, con sus fotos y documentos."
+    },
+    "priceflow-ai": {
+      "title": "PriceFlow AI",
+      "summary": "Un catálogo de compras que vincula los productos de distintos proveedores con las partidas de un presupuesto.",
+      "problem": "Cada proveedor enviaba su lista de precios en un formato de Excel distinto. Había que preparar los archivos a mano con cada actualización.",
+      "solution": "Creé una vista previa para indicar qué contiene cada columna. El sistema procesa los archivos en segundo plano y permite asociar productos de forma automática o manual. Tanto los artículos como los errores remiten a la fila de origen."
+    },
+    "ai-consultant-bitrix-rag": {
+      "title": "Asistente de IA para Bitrix24",
+      "summary": "El asistente consulta el catálogo y los documentos de la empresa para responder a los clientes en Bitrix24.",
+      "problem": "El equipo necesitaba responder en el mismo chat con precios, enlaces y datos de productos tomados de fuentes verificadas.",
+      "solution": "En Bitrix24 combiné la búsqueda por código de producto y palabras clave con la búsqueda semántica. El asistente redacta la respuesta con los datos encontrados. El equipo gestiona el catálogo, los documentos, las conversaciones y los pedidos desde un único panel."
+    }
+  }
+}

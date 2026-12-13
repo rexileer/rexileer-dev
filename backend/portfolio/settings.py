@@ -9,6 +9,11 @@ SECRET_KEY = load_secret_key(os.environ)
 SECRET_KEY_FALLBACKS = []
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 PORTFOLIO_DEMOS_ENABLED = os.environ.get("PORTFOLIO_DEMOS_ENABLED", "0") == "1"
+PORTFOLIO_READY_LOCALES = frozenset(
+    code.strip()
+    for code in os.environ.get("PORTFOLIO_READY_LOCALES", "").split(",")
+    if code.strip()
+)
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",
     "rexileer.tech,www.rexileer.tech,localhost,127.0.0.1",
@@ -112,3 +117,9 @@ UNFOLD = {
         },
     },
 }
+
+# Enable only if the portfolio origin is private and the trusted ingress always
+# overwrites X-Portfolio-Country with its own coarse geolocation result.
+PORTFOLIO_TRUST_NETWORK_COUNTRY = (
+    os.environ.get("PORTFOLIO_TRUST_NETWORK_COUNTRY", "0") == "1"
+)

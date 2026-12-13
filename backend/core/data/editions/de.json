@@ -1,0 +1,64 @@
+{
+  "locale": "de",
+  "lang": "de",
+  "lang_name": "Deutsch",
+  "nav": {
+    "cases": "Projekte",
+    "services": "Leistungen",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "title": "Weniger manuelle Arbeit.",
+    "body": "Ich entwickle Webanwendungen, verbinde Ihr CRM mit anderen Systemen und integriere KI in Ihre Arbeitsabläufe. Ich starte mit Ihnen ein neues Projekt oder baue auf Ihrer bestehenden Software auf.",
+    "cta": "Projekt besprechen"
+  },
+  "sections": {
+    "services_title": "Wobei kann ich Sie unterstützen?",
+    "cases_title": "Ausgewählte Projekte",
+    "contact_title": "Erzählen Sie mir von Ihrem Projekt",
+    "contact_body": "Beschreiben Sie kurz die Aufgabe, das gewünschte Ergebnis und Ihre Vorgaben. Bei bestehenden Projekten helfen ein Link und eine Fehlerbeschreibung. Ich zeige Ihnen, wie sich der Aufwand abschätzen lässt. Falls nötig, schlage ich eine kostenpflichtige Codeprüfung vor.",
+    "email_cta": "E-Mail schreiben",
+    "telegram_cta": "Auf Telegram schreiben",
+    "back": "Zurück zu den Projekten",
+    "problem": "Ausgangslage",
+    "solution": "Lösung"
+  },
+  "services": [
+    {
+      "title": "Backend-Entwicklung mit Python",
+      "body": "Ich entwickle APIs mit Django oder FastAPI und binde Ihr CRM und externe Dienste an. In bestehenden Anwendungen ergänze ich Funktionen und behebe Fehler."
+    },
+    {
+      "title": "Telegram-Bots",
+      "body": "Ich entwickle Bots mit Produktkatalogen, Zahlungen und Abonnements. Ihr Team verwaltet diese Funktionen über eine gemeinsame Oberfläche."
+    },
+    {
+      "title": "Automatisierte Datenerfassung",
+      "body": "Ich automatisiere die regelmäßige Erfassung von Daten aus Websites, Telegram und APIs. Hintergrundprozesse filtern die Daten und vereinheitlichen die Formate."
+    },
+    {
+      "title": "KI und Dokumentensuche",
+      "body": "Ich integriere KI in Ihr CRM, um Anfragen zu bewerten und Antworten anhand Ihres Produktkatalogs und Ihrer internen Dokumente vorzubereiten."
+    }
+  ],
+  "cases": {
+    "meatbot-production-crm": {
+      "title": "MeatBot: CRM für die Produktion",
+      "summary": "Büro und Produktion verfolgen jede Charge im selben System, vom Rohstoff bis zum fertigen Produkt.",
+      "problem": "In einem fleischverarbeitenden Betrieb sollten beide Teams alle Arbeitsschritte, Fotos und Dokumente einer Charge finden, ohne dafür mehrere Tabellen und Chats durchsuchen zu müssen.",
+      "solution": "Ich habe ein CRM mit Django für das Büro und eine Tablet-Oberfläche für die Produktion entwickelt. Beide greifen auf dieselbe Datenbank zu. Jeder Arbeitsschritt ist mit der Charge und den in MinIO gespeicherten Fotos und Dokumenten verknüpft."
+    },
+    "priceflow-ai": {
+      "title": "PriceFlow AI: Lieferantenpreise vergleichen",
+      "summary": "Die Anwendung führt Excel-Preislisten in einem gemeinsamen Katalog zusammen und gleicht Artikel mit den Positionen einer Projektkalkulation ab.",
+      "problem": "Jeder Lieferant nutzte ein anderes Excel-Format. Vor jedem Preisvergleich musste der Einkauf die aktualisierten Dateien von Hand aufbereiten.",
+      "solution": "In der von mir entwickelten Vorschau ordnet das Team die Spalten den Katalogfeldern zu. Der Import läuft im Hintergrund. Das Team sieht Fehler pro Zeile, kann die automatische Zuordnung korrigieren und jede Position bis zur Preisliste des Lieferanten zurückverfolgen."
+    },
+    "ai-consultant-bitrix-rag": {
+      "title": "KI-Assistent für Bitrix24",
+      "summary": "Der Assistent bereitet Antworten auf Kundenfragen direkt in Bitrix24 vor. Als Grundlage dienen der Produktkatalog und interne Dokumente.",
+      "problem": "Das Team wollte Kundenanfragen automatisch beantworten. Preise und Produktdetails sollten dabei aus geprüften Quellen stammen.",
+      "solution": "Ich habe eine Suche in Bitrix24 integriert, die für die Antwort passende Einträge im Katalog sowie in DOCX- und XLSX-Dateien findet. Die Anfragen werden mit Redis und RQ im Hintergrund verarbeitet. Das Team verwaltet Quellen, Gespräche und Bestellungen über eine gemeinsame Oberfläche."
+    }
+  }
+}

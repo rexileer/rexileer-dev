@@ -9,6 +9,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
 from rexileer_case_demos.gate import demo_for_case, guard_case_cache
 
+from . import editions
 from .analytics import logger as analytics_logger
 from .analytics import public_path, record_event
 from .content import SERVICES, localize
@@ -171,6 +172,15 @@ def serve_page(request, lang):
         kind = "CreativeWork"
     else:
         raise Http404
+    if available := editions.ready():
+        slug = context.get("project", {}).get("id")
+        equivalent = template == "home" or slug in editions.CASES
+        context["picker"] = editions.language_picker(
+            lang,
+            available,
+            slug if equivalent else None,
+            source=None if equivalent else context,
+        )
     context["schema"] = structured_data(context, kind, extra)
     response = render(request, f"core/site/{template}.html", context)
     response["Content-Language"] = lang
@@ -224,17 +234,25 @@ def sitemap(request):
 
     paths = ["/", "/services/", "/projects/", "/work/", "/privacy/"]
     paths += [f"/services/{s['slug']}/" for s in SERVICES]
-    paths += [
-        f"/projects/{slug}/"
-        for slug in Project.objects.filter(status=Project.Status.PUBLISHED).values_list(
+    published = list(
+        Project.objects.filter(status=Project.Status.PUBLISHED).values_list(
             "slug", flat=True
         )
-    ]
+    )
+    paths += [f"/projects/{slug}/" for slug in published]
     urls = [BASE_URL + prefix + path for path in paths for prefix in ("", "/en")]
+    curated = [f"/projects/{slug}/" for slug in editions.CASES if slug in published]
+    urls.extend(
+        f"{BASE_URL}/{code}{path}"
+        for code in editions.ready()
+        for path in ["/", *curated]
+    )
     content = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     content += "".join(f"<url><loc>{escape(url)}</loc></url>" for url in urls)
     content += "</urlset>"
-    return HttpResponse(content, content_type="application/xml")
+    return HttpResponse(
+        content, content_type="application/xml", headers={"Cache-Control": "no-cache"}
+    )
 
 
 def not_found(request, exception):
