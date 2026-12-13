@@ -34,10 +34,12 @@ class ServiceBriefTests(TestCase):
                     response = self.client.get(prefix + path, HTTP_DNT="1")
                     self.assertContains(response, pair[n])
                     self.assertContains(
-                        response, 'class="button secondary service-brief-link" href="#contact"'
+                        response,
+                        'class="button secondary service-brief-link" href="#contact"',
                     )
                     self.assertContains(
-                        response, 'id="contact" tabindex="-1" aria-labelledby="contact-title"'
+                        response,
+                        'id="contact" tabindex="-1" aria-labelledby="contact-title"',
                     )
                     self.assertContains(response, 'id="contact-title"', count=1)
                     self.assertContains(
