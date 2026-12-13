@@ -60,8 +60,14 @@ def localized_home(view):
             return view(request, *args, **kwargs)
         explicit = request.GET.get("lang", "").lower() if len(request.GET) == 1 else ""
         if explicit in supported:
-            target = "/" if explicit == "ru" else f"/{explicit}/"
-            response = _remember(HttpResponseRedirect(target), request, explicit)
+            # "/" negotiates again if a browser or ingress drops the cookie.
+            # Serve explicit Russian in place; the page stays canonical at "/".
+            response = (
+                view(request, *args, **kwargs)
+                if explicit == "ru"
+                else HttpResponseRedirect(f"/{explicit}/")
+            )
+            response = _remember(response, request, explicit)
         elif request.GET:
             # Campaign/referral links must keep their query and intended page.
             return view(request, *args, **kwargs)

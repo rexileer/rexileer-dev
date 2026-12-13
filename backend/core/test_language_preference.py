@@ -48,7 +48,10 @@ class LanguagePreferenceTests(SimpleTestCase):
         explicit = self.home(
             self.factory.get("/?lang=ru", secure=True, HTTP_ACCEPT_LANGUAGE="es")
         )
-        self.assertEqual(explicit["Location"], "/")
+        self.assertEqual(explicit.status_code, 200)
+        self.assertEqual(explicit.content, b"Russian homepage")
+        self.assertNotIn("Location", explicit)
+        self.assertIn("no-store", explicit["Cache-Control"])
         self.assertEqual(explicit.cookies[COOKIE].value, "ru")
         self.assertTrue(explicit.cookies[COOKIE]["secure"])
         self.assertEqual(

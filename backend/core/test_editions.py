@@ -87,6 +87,30 @@ class EditionTests(TestCase):
                     self.assertContains(response, f'href="{tail}?category=ai"')
                     self.assertContains(response, f'href="/en{tail}?category=ai"')
 
+    def test_explicit_russian_without_cookie_round_trip(self):
+        for method in ("get", "head"):
+            self.client.cookies.clear()
+            response = getattr(self.client, method)(
+                "/?lang=ru", HTTP_ACCEPT_LANGUAGE="en-US", HTTP_X_PORTFOLIO_COUNTRY="DE"
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertNotIn("Location", response)
+            self.assertEqual(response["Content-Language"], "ru")
+            self.assertIn("no-store", response["Cache-Control"])
+            if method == "get":
+                self.assertContains(response, f'rel="canonical" href="{BASE_URL}/"')
+                self.assertContains(response, '<html lang="ru">')
+            else:
+                self.assertEqual(response.content, b"")
+        self.client.cookies.clear()
+        auto = self.client.get("/", HTTP_ACCEPT_LANGUAGE="en-US")
+        self.assertEqual(auto["Location"], "/en/")
+        with override_settings(PORTFOLIO_READY_LOCALES=frozenset()):
+            response = self.client.get("/?lang=ru", HTTP_ACCEPT_LANGUAGE="en-US")
+            self.assertEqual(response.status_code, 200)
+            self.assertNotIn("portfolio_language", response.cookies)
+            self.assertNotContains(response, "data-edition-picker")
+
     def test_partial_and_disabled_rollout(self):
         with override_settings(PORTFOLIO_READY_LOCALES={"es", "unexpected"}):
             self.assertContains(self.client.get("/es/"), 'rel="alternate"', count=1)
