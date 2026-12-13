@@ -5,12 +5,18 @@
 <link rel="modulepreload" href="/assets/js/lab-model.mjs?v={{ asset_version }}" />
 <script type="module" src="/assets/js/process-lab.mjs?v={{ asset_version }}"></script>
 {% endblock %}
+{% block body_attributes %} class="home-evolution-a"{% endblock %}
+{% block main_attributes %} class="home-evolution-a"{% endblock %}
+{% block nav_label %}{{ ui.home_navigation }}{% endblock %}
+{% block primary_nav_links %}
+        <a href="{{ projects_url }}">{{ ui.cases }}</a>
+        <a href="{{ services_url }}">{{ ui.services }}</a>
+{% endblock %}
 {% block content %}
 <section class="intro shell" aria-labelledby="intro-title">
-  <div class="intro-top"><div><p class="intro-kicker">REXILEER <span>/</span> PYTHON ENGINEERING</p><h1 id="intro-title">{{ ui.intro_title }} <em>{{ ui.intro_accent }}</em></h1></div>
-  <div class="intro-copy"><p>{{ ui.intro_copy }}</p><div class="hero-actions"><a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="hero">{{ ui.discuss }} <span aria-hidden="true">↗</span></a><a class="intro-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="hero">Email ↗</a></div><p class="intro-hint">{{ ui.intro_hint }}</p></div></div>
-  {% include 'core/site/includes/process_lab.html' %}
-  <div class="intro-end"><span>BACKEND / TELEGRAM / DATA / AI</span><a href="#cases">{{ ui.see_cases }} <span aria-hidden="true">↓</span></a></div>
+  <div class="intro-top"><div><p class="intro-kicker">{{ ui.intro_name }} <span>/</span> REXILEER</p><h1 id="intro-title">{{ ui.intro_title }} <em>{{ ui.intro_accent }}</em></h1></div>
+  <div class="intro-copy"><p>{{ ui.intro_copy }}</p><div class="hero-actions"><a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="hero">{{ ui.discuss }} <span aria-hidden="true">↗</span></a><a class="button secondary home-project-link" href="#cases">{{ ui.see_cases }} <span aria-hidden="true">↓</span></a><a class="intro-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="hero">Email ↗</a></div><p class="intro-hint">{{ ui.intro_hint }}</p></div></div>
+  <div class="intro-end"><span>{{ ui.home_demo_label }}</span><a href="#interactive-examples">{{ ui.home_demo_cta }} <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="featured-work shell" id="cases" aria-labelledby="selected-title">
   <div class="editorial-head"><p class="eyebrow">{{ ui.selected }}</p><h2 id="selected-title">{{ ui.selected_title }}</h2><p>{{ ui.cases_lead }}</p></div>
@@ -21,6 +27,9 @@
   </article>{% endfor %}
   <div class="featured-more"><p>{% if lang == 'en' %}Different domains. The same care for the system.{% else %}Разные задачи. Внимание к системе — то же.{% endif %}</p><a class="button" href="{{ projects_url }}">{{ ui.all_cases }} →</a><a class="text-link" href="{{ work_url }}">{{ ui.work }} ↗</a></div>
 </section>
+<div class="home-evolution__lab shell" id="interactive-examples" tabindex="-1">
+  {% include 'core/site/includes/process_lab.html' %}
+</div>
 <section class="offer-section shell" id="services"><div class="editorial-head"><p class="eyebrow">{{ ui.services }}</p><h2>{{ ui.direction_title }}</h2></div><div class="offer-list">{% for service in services %}<a href="{{ service.url }}"><span class="offer-index">0{{ forloop.counter }}</span><h3>{{ service.title }}</h3><p>{{ service.summary }}</p><span class="offer-arrow" aria-hidden="true">↗</span></a>{% endfor %}</div></section>
 <section class="existing-note shell" id="existing-project"><div><p class="eyebrow">{{ ui.rescue_eyebrow }}</p><h2>{{ ui.rescue_title }}</h2><p>{{ ui.rescue_lead }}</p><a class="text-link" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="rescue">{{ ui.send_code }} ↗</a></div><details><summary>{% if lang == 'en' %}Start with a paid review{% else %}Можно начать с платного аудита{% endif %} <span aria-hidden="true">+</span></summary><p>{{ ui.audit }}</p><ol>{% for step in ui.rescue_steps %}<li>{{ step }}</li>{% endfor %}</ol></details></section>
 <div class="home-process">{% include 'core/site/includes/process.html' %}</div>

@@ -16,15 +16,19 @@ def localize(value, lang):
 
 
 UI = {
-    "intro_title": pair("Сложная задача.", "Complex problem."),
-    "intro_accent": pair("Рабочая система.", "Working system."),
+    "intro_title": pair("Меньше ручной", "Less manual"),
+    "intro_name": pair("Дмитрий Гребенкин", "Dmitry Grebenkin"),
+    "home_navigation": pair("Разделы сайта", "Site navigation"),
+    "home_demo_label": pair("ДЕМО · НА ТЕСТОВЫХ ДАННЫХ", "DEMOS · SAMPLE DATA"),
+    "home_demo_cta": pair("Попробовать", "Try the demos"),
+    "intro_accent": pair("работы.", "work."),
     "intro_copy": pair(
-        "Проектирую Python backend, связываю сервисы и автоматизирую процессы. Новая разработка или доработка существующего кода.",
-        "I design Python backends, connect services and automate workflows. New products and existing codebases alike.",
+        "Разрабатываю веб-сервисы, связываю CRM с другими системами и подключаю ИИ к рабочим процессам. С нуля или на базе вашего проекта.",
+        "I build web apps, connect CRMs with other systems and add AI to workflows. From scratch or on top of what you already use.",
     ),
     "intro_hint": pair(
-        "Опишите процесс и нужный результат — уточню детали и предложу следующий шаг.",
-        "Describe your workflow and desired result. I'll clarify the details and suggest the next step.",
+        "Расскажите, что сейчас приходится делать вручную.",
+        "Tell me what you still do by hand.",
     ),
     "lab_title": pair(
         "Как задача становится системой", "How a problem becomes a system"

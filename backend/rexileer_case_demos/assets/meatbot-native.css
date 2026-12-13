@@ -1,0 +1,110 @@
+/* Scoped to the case fragment; palette sampled from the host .process-lab and .study-viewer. */
+.mb-native {
+  --mb-border: #465438;
+  --mb-focus: var(--lime, currentColor);
+  min-width: 0;
+  margin-block-end: clamp(1.75rem, 3.2vw, 2.6rem);
+  padding: clamp(.85rem, 2.4vw, 1.65rem);
+  background: #11170f;
+  color: #e7eddd;
+  border: 1px solid var(--mb-border);
+  border-radius: var(--radius, 1rem);
+  scroll-margin-block-start: 5rem;
+}
+:where(.mb-native) .mb-native__head { margin-block-end: 1.1rem }
+:where(.mb-native) .mb-native__head h2 {
+  margin: 0 0 .45rem;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.14;
+}
+:where(.mb-native) .mb-native__head p { margin: 0; max-width: 65ch }
+:where(.mb-native) .mb-native__head .mb-native__note {
+  margin-block-start: .45rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+:where(.mb-native) .mb-native__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+:where(.mb-native) .mb-native__side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--mb-border);
+  border-radius: calc(var(--radius, 1rem) * .66);
+  background: #141810;
+}
+:where(.mb-native) .mb-native__batch, :where(.mb-native) .mb-native__state, :where(.mb-native) .mb-native__message { margin: 0 }
+:where(.mb-native) .mb-native__batch { display: grid; gap: .2rem }
+:where(.mb-native) .mb-native__batch span, :where(.mb-native) .mb-native__facts dt, :where(.mb-native) .mb-native__message {
+  font-size: .9rem;
+  line-height: 1.48;
+}
+:where(.mb-native) .mb-native__note, :where(.mb-native) .mb-native__batch span, :where(.mb-native) .mb-native__facts dt {
+  color: #a6b494;
+}
+:where(.mb-native) .mb-native__check {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  min-height: 44px;
+  padding-block: .52rem;
+  font-size: .94rem;
+  cursor: pointer;
+}
+:where(.mb-native) .mb-native__check:has(input:disabled) { cursor: default }
+:where(.mb-native) .mb-native__check input {
+  flex: 0 0 auto;
+  width: 1.18rem;
+  height: 1.18rem;
+  margin: .12em 0 0;
+  accent-color: var(--lime, auto);
+}
+:where(.mb-native) .mb-native__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .75rem; margin-top: auto }
+:where(.mb-native) .mb-native__actions button { line-height: 1.35; min-height: 44px; max-width: 100%; white-space: normal }
+:where(.mb-native) .mb-native__actions button:disabled { opacity: .66; cursor: not-allowed }
+:where(.mb-native) .mb-native__reset {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  border-radius: .4rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  padding: .5rem;
+  cursor: pointer;
+}
+.mb-native :is(button,input):focus-visible {
+  outline: 2px solid var(--mb-focus);
+  outline-offset: 3px;
+}
+:where(.mb-native) .mb-native__state { font-weight: 700 }
+.mb-native[data-mb-state="lost"] .mb-native__state { color: var(--orange, currentColor) }
+.mb-native[data-mb-state="done"] .mb-native__state { color: var(--lime, currentColor) }
+:where(.mb-native) .mb-native__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .7rem;
+  margin: 0;
+  border-top: 1px solid var(--mb-border);
+  border-bottom: 1px solid var(--mb-border);
+  padding-block: .6rem;
+}
+:where(.mb-native) .mb-native__facts div { min-width: 0; display: grid; gap: .15rem }
+:where(.mb-native) .mb-native__facts dd {
+  margin: 0;
+  font: 600 clamp(1rem, 2.1vw, 1.35rem)/1.25 var(--mono, monospace);
+  overflow-wrap: anywhere;
+}
+:where(.mb-native) .mb-native__message { min-height: 2.8em }
+@media (max-width: 650px) {
+  :where(.mb-native) .mb-native__layout { grid-template-columns: minmax(0, 1fr) }
+}
+@media (forced-colors: active) {
+  :where(.mb-native) .mb-native__side, :where(.mb-native) .mb-native__facts { border-color: CanvasText }
+  .mb-native :is(button,input):focus-visible { outline-color: Highlight }
+}

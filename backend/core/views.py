@@ -7,6 +7,7 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
+from rexileer_case_demos.gate import demo_for_case, guard_case_cache
 
 from .analytics import logger as analytics_logger
 from .analytics import public_path, record_event
@@ -157,6 +158,7 @@ def serve_page(request, lang):
             raise Http404
         template = "project"
         context["project"] = project
+        context["case_demo"] = demo_for_case(project["id"], lang)
         context["contact_title"] = ui["similar"]
         context["contact_lead"] = ui["case_inquiry"]
         context["title"] = project["title"] + " — Rexileer"
@@ -173,6 +175,8 @@ def serve_page(request, lang):
     response = render(request, f"core/site/{template}.html", context)
     response["Content-Language"] = lang
     response["Cache-Control"] = "no-cache"
+    if template == "project":
+        guard_case_cache(response, context["project"]["id"])
     return response
 
 

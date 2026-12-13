@@ -12,6 +12,7 @@ services:
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?Configure the private production signing key in .env}
       - DJANGO_DEBUG=0
       - DJANGO_DB_PATH=/app/db/db.sqlite3
+      - PORTFOLIO_DEMOS_ENABLED=${PORTFOLIO_DEMOS_ENABLED:-0}
       - SITE_DIR=/app/site
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}

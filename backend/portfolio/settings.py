@@ -8,6 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = load_secret_key(os.environ)
 SECRET_KEY_FALLBACKS = []
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
+PORTFOLIO_DEMOS_ENABLED = os.environ.get("PORTFOLIO_DEMOS_ENABLED", "0") == "1"
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",
     "rexileer.tech,www.rexileer.tech,localhost,127.0.0.1",
@@ -35,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "core",
+    "rexileer_case_demos",
 ]
 
 MIDDLEWARE = [

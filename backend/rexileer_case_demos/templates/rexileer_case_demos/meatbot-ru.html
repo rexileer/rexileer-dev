@@ -1,0 +1,26 @@
+<section id="demo-meatbot" class="mb-native" lang="ru" data-mb-demo aria-labelledby="demo-meatbot-title">
+  <header class="mb-native__head">
+    <h2 id="demo-meatbot-title">Приёмка партии</h2>
+    <p>Подтвердите вес и повторите отправку, если в цехе не получили ответ.</p>
+    <p class="mb-native__note">Интерактивная симуляция на вымышленных данных. Не подключена к MeatBot или реальной CRM.</p>
+  </header>
+  <div class="mb-native__layout">
+    <div class="mb-native__side" role="group" aria-label="Действия в цехе">
+      <p class="mb-native__batch"><strong>Партия T-041</strong><span>26 кг с тарой · тара 1,5 кг</span></p>
+      <label class="mb-native__check"><input type="checkbox" data-mb-break disabled> Не возвращать ответ после записи</label>
+      <div class="mb-native__actions">
+        <button type="button" class="button primary mb-native__start" data-mb-send disabled>Подтвердить 26 кг</button>
+        <button type="button" class="mb-native__reset" data-mb-reset disabled>Сбросить</button>
+      </div>
+    </div>
+    <div class="mb-native__side" role="group" aria-label="Сводка офиса">
+      <p class="mb-native__state" data-mb-phase>Ожидает отправки</p>
+      <dl class="mb-native__facts">
+        <div><dt>Записей</dt><dd data-mb-count>0</dd></div>
+        <div><dt>Принято нетто</dt><dd data-mb-net>—</dd></div>
+      </dl>
+      <p class="mb-native__message" data-mb-message role="status" aria-atomic="true">Акт приёмки появится после отправки.</p>
+    </div>
+  </div>
+  <noscript>Для демо нужно включить JavaScript.</noscript>
+</section>

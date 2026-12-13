@@ -31,16 +31,18 @@
     {% block extra_scripts %}{% endblock %}
     {% if schema %}<script type="application/ld+json">{{ schema|safe }}</script>{% endif %}
   </head>
-  <body>
+  <body{% block body_attributes %}{% endblock %}>
     <a class="skip-link" href="#app">{{ ui.skip }}</a>
     <header class="site-header" data-header>
       <a class="brand" href="{{ home_url }}" aria-label="Rexileer">
         <span class="brand-mark" aria-hidden="true">R</span>
         <span class="brand-name">rexileer<span>.dev</span></span>
       </a>
-      <nav class="site-nav" id="site-nav" aria-label="{{ ui.menu }}">
+      <nav class="site-nav" id="site-nav" aria-label="{% block nav_label %}{{ ui.menu }}{% endblock %}">
+        {% block primary_nav_links %}
         <a href="{{ services_url }}" {% if '/services/' in request.path %}aria-current="page"{% endif %}>{{ ui.services }}</a>
         <a href="{{ projects_url }}" {% if '/projects/' in request.path %}aria-current="page"{% endif %}>{{ ui.cases }}</a>
+        {% endblock %}
         <a href="{{ work_url }}" {% if '/work/' in request.path %}aria-current="page"{% endif %}>{{ ui.work }}</a>
         <a href="#contact">{{ ui.contact }}</a>
       </nav>
@@ -50,7 +52,7 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">{{ ui.menu }}</span></button>
       </div>
     </header>
-    <main id="app" tabindex="-1">{% block content %}{% endblock %}</main>
+    <main id="app" tabindex="-1"{% block main_attributes %}{% endblock %}>{% block content %}{% endblock %}</main>
     <footer class="site-footer">
       <a class="brand footer-brand" href="{{ home_url }}"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-name">rexileer<span>.dev</span></span></a>
       <p>{{ ui.footer }}</p>
