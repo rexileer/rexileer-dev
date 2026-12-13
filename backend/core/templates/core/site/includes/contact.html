@@ -1,6 +1,6 @@
-<section class="section contact-section shell{% if case_contact %} case-contact{% endif %}" id="contact"{% if focus_target %} tabindex="-1" aria-labelledby="contact-title"{% endif %}>
-  <div class="contact-card" data-reveal>
-    {% if not case_contact %}<p class="eyebrow">{{ ui.contact_eyebrow }}</p>{% endif %}
+<section class="section contact-section shell{% if case_contact %} case-contact{% elif service_brief %} service-contact{% endif %}"{% if not service_brief %} id="contact"{% if focus_target %} tabindex="-1" aria-labelledby="contact-title"{% endif %}{% endif %}>
+  <div class="contact-card"{% if service_brief %} id="contact" tabindex="-1" aria-labelledby="contact-title" role="region"{% endif %} data-reveal>
+    {% if not case_contact and not service_brief %}<p class="eyebrow">{{ ui.contact_eyebrow }}</p>{% endif %}
     <h2{% if focus_target %} id="contact-title"{% endif %}>{{ contact_title|default:ui.contact_title }}</h2>
     {% if case_contact %}
       <div class="case-contact-checklist">
@@ -10,6 +10,8 @@
           <li>{% if lang == 'en' %}<strong>What should change?</strong> Describe the result you need. For an existing project, include a link or a non-confidential example.{% else %}<strong>Что должно измениться?</strong> Опишите нужный результат. Для доработки добавьте ссылку или пример без закрытых данных.{% endif %}</li>
         </ol>
       </div>
+    {% elif service_brief %}
+      {% include 'core/site/includes/service-brief.html' %}
     {% else %}<p class="contact-lead">{{ contact_lead|default:ui.contact_lead }}</p>{% endif %}
     <div class="contact-links">
       <a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="contact">{{ ui.telegram }} <span aria-hidden="true">↗</span></a>

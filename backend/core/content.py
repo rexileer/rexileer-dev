@@ -91,6 +91,7 @@ UI = {
         "Send the task and the result you need; for an existing project, include a link and the issue. I'll clarify the open questions and suggest how to scope and estimate the work.",
     ),
     "email_alternative": pair("Или напишите на email", "Or write by email"),
+    "service_brief_title": pair("Что приложить к запросу", "What to include in a request"),
     "similar": pair("Обсудить похожую задачу", "Discuss a similar project"),
     "case_inquiry": pair(
         "Опишите ваш процесс и нужный результат. Я уточню различия с этим кейсом и предложу следующий шаг.",

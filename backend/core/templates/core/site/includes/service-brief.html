@@ -1,0 +1,19 @@
+<div class="contact-lead service-brief">
+  <ol>
+    <li>{% if lang == 'en' %}<strong>Describe the result you need.</strong> What should happen at this step? If something goes wrong, what happens instead?{% else %}<strong>Опишите нужный результат.</strong> Что должно происходить на этом шаге? Если есть сбой, что происходит вместо этого?{% endif %}</li>
+    <li><strong>{% if lang == 'en' %}Add one example, if you have one.{% else %}Приложите один пример, если он есть.{% endif %}</strong>
+      {% if service.slug == 'python-backend' %}
+        {% if lang == 'en' %}An example request and response with dummy values, or the error message.{% else %}Пример запроса и ответа с вымышленными значениями или текст ошибки.{% endif %}
+      {% elif service.slug == 'telegram-bots' %}
+        {% if lang == 'en' %}A short example conversation or a screenshot with names and phone numbers removed.{% else %}Короткий пример диалога или скриншот без имён и номеров телефонов.{% endif %}
+      {% elif service.slug == 'parsers-automation' %}
+        {% if lang == 'en' %}A public source link and one sample row showing the fields you need.{% else %}Публичная ссылка на источник и одна примерная строка с нужными полями.{% endif %}
+      {% elif service.slug == 'ai-rag' %}
+        {% if lang == 'en' %}A sample question, the answer you expect, and a short anonymized excerpt it should use.{% else %}Пример вопроса, ожидаемый ответ и короткий обезличенный отрывок, на который нужно опираться.{% endif %}
+      {% else %}
+        {% if lang == 'en' %}A public link, an anonymized screenshot or a small example with dummy data.{% else %}Публичная ссылка, обезличенный скриншот или короткий пример с вымышленными данными.{% endif %}
+      {% endif %}
+    </li>
+  </ol>
+  <p>{% if lang == 'en' %}A description is enough to start. Leave out passwords, access keys and personal data.{% else %}Для начала достаточно описания. Не присылайте пароли, ключи доступа и персональные данные.{% endif %}</p>
+</div>

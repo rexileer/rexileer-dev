@@ -1,0 +1,25 @@
+/* At the service index, let the user see the first choice before scrolling. */
+@media (max-width: 650px) {
+  .page-hero:has(+ .section > .service-grid) { padding-block-end: 16px; }
+  .page-hero + .section:has(> .service-grid) { padding-block-start: 12px; }
+  .page-hero + .section > .service-grid > .service-card { padding: 17px 18px; }
+  .page-hero + .section > .service-grid .service-symbol {
+    position: absolute;
+    inset-block-start: 17px;
+    inset-inline-end: 18px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .page-hero + .section > .service-grid .service-card h3 {
+    margin: .4rem 0 .45rem;
+    padding-inline-end: 45px;
+  }
+  .page-hero + .section > .service-grid .service-card p { margin-block-end: 0; }
+  .page-hero + .section > .service-grid .service-arrow {
+    inset-block-end: 14px;
+    inset-inline-end: 17px;
+  }
+}

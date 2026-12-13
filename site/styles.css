@@ -1638,3 +1638,18 @@ section[id], main[id] { scroll-margin-top: 110px; }
   .project-catalog :is(input,button,a):focus-visible { outline-color:Highlight }
   .project-catalog .filter-button[aria-current] { outline:2px solid Highlight }
 }
+
+/* The services request guide is useful before choosing a contact channel. */
+.service-contact .contact-card { gap: clamp(14px, 2.5vw, 27px); padding: clamp(18px, 4vw, 50px); }
+.service-contact .contact-card h2 { font-size: clamp(1.75rem, 3.8vw, 3.4rem); line-height: 1.12; overflow-wrap: anywhere; }
+.service-brief ol { margin: 0; padding-inline-start: 1.3rem; }
+.service-brief li + li { margin-block-start: .55rem; }
+.service-brief strong { color: var(--paper); }
+.service-brief p { margin: .75rem 0 0; }
+.service-brief-link { max-width: 100%; min-height: 44px; white-space: normal; }
+@media (max-height: 420px) and (max-width: 760px) {
+  .service-contact .contact-card { gap: .55rem; padding-block: .8rem; }
+  .service-contact .contact-card h2 { font-size: 1.55rem; }
+  .service-brief { font-size: .88rem; line-height: 1.4; }
+  .service-brief li + li,.service-brief p { margin-block-start: .4rem; }
+}
