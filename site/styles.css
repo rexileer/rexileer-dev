@@ -980,7 +980,6 @@ section[id], main[id] { scroll-margin-top: 110px; }
   html:not(.enhanced) .site-nav a { font-size: .9rem; }
   html:not(.enhanced) .menu-toggle { display: none; }
 }
-html:not(.enhanced) .filter-list { display: none; }
 @media (max-width: 650px) {
   .section { padding-block: 75px; }
   .hero-actions { gap: 12px; margin-top: 28px; }
@@ -1613,4 +1612,29 @@ html:not(.enhanced) .filter-list { display: none; }
 @media (forced-colors: active) {
   :where(.home-evolution-a) #cases .featured-project--1 a:focus-visible,
   :where(.home-evolution-a) .site-header :is(.language-toggle,.menu-toggle):focus-visible { outline-color: Highlight }
+}
+
+/* Native, case-only catalog discovery. Category and query need no JS. */
+.project-catalog .catalog-toolbar { display:grid; grid-template-columns:minmax(0,1fr); gap:1.05rem }
+.project-catalog .catalog-search { display:grid; gap:.4rem; width:min(100%,36rem) }
+.project-catalog .catalog-search label { font-size:.88rem; font-weight:740 }
+.project-catalog .catalog-search__controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem }
+.project-catalog .catalog-search input {
+  min-width:0; width:100%; min-height:46px; border:1px solid #526045;
+  border-radius:.6rem; padding:.55rem .72rem; color:var(--paper); background:#151a11;
+}
+.project-catalog .catalog-search input::placeholder { color:#b9c3aa }
+.project-catalog .catalog-search button { min-height:46px; padding:.55rem .9rem; cursor:pointer }
+.project-catalog .catalog-search__scope,.project-catalog .catalog-count {
+  margin:0; color:#b9c3aa; font-size:.82rem; line-height:1.45;
+}
+.project-catalog .filter-list .filter-button {
+  display:inline-flex; align-items:center; text-decoration:none;
+}
+.project-catalog .catalog-search__clear { justify-self:start; min-height:44px; display:inline-flex; align-items:center }
+.project-catalog :is(input,button,a):focus-visible { outline:2px solid var(--lime); outline-offset:3px }
+.project-catalog .catalog-empty { margin:1.2rem 0 }
+@media (forced-colors:active) {
+  .project-catalog :is(input,button,a):focus-visible { outline-color:Highlight }
+  .project-catalog .filter-button[aria-current] { outline:2px solid Highlight }
 }

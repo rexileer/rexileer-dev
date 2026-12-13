@@ -4,7 +4,7 @@
 {% block content %}
 <article class="study shell study-edition">
   <header class="study-header">
-    <div class="study-overline"><a class="study-back" href="{{ projects_url }}">← {{ ui.back }}</a><p class="eyebrow">{{ project.category_label }}</p></div>
+    <div class="study-overline"><a class="study-back" href="{% if project.featured %}{{ projects_url }}{% else %}{{ work_url }}{% endif %}">← {% if project.featured %}{{ ui.back }}{% else %}{{ ui.work }}{% endif %}</a><p class="eyebrow">{{ project.category_label }}</p></div>
     <div class="study-heading study-edition__heading">
       <div>
         <h1>{{ project.title }}</h1>

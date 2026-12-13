@@ -116,6 +116,19 @@ UI = {
     "cases_title": pair(
         "Задача. Решение. Рабочий результат.", "Real problems. Working systems."
     ),
+    "catalog_search": pair("Поиск по проектам", "Search projects"),
+    "catalog_placeholder": pair(
+        "Например, Bitrix24 или Django", "For example, Bitrix24 or Django"
+    ),
+    "catalog_find": pair("Найти", "Search"),
+    "catalog_clear": pair("Очистить запрос", "Clear search"),
+    "catalog_categories": pair("Категории проектов", "Project categories"),
+    "catalog_search_scope": pair(
+        "Ищет по названию и стеку во всех проектах, включая архив.",
+        "Searches titles and technologies across all projects, including the archive.",
+    ),
+    "catalog_found": pair("Найдено", "Found"),
+    "catalog_of": pair("из", "of"),
     "cases_lead": pair(
         "Интерфейсы, рабочие сценарии и архитектура. От задачи и моего вклада — к тому, как устроен продукт.",
         "Actual interfaces, workflows and engineering decisions. Each case explains the problem, my contribution and the resulting system.",

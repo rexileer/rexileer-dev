@@ -46,38 +46,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const catalog = document.querySelector('[data-project-catalog]');
-if (catalog) {
-  const buttons = [...catalog.querySelectorAll('[data-filter]')];
-  const cards = [...catalog.querySelectorAll('[data-categories]')];
-  function filter(category, updateUrl = false) {
-    if (!buttons.some((b) => b.dataset.filter === category)) category = 'all';
-    buttons.forEach((button) => {
-      const active = button.dataset.filter === category;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    cards.forEach((card) => { card.hidden = category !== 'all' && !card.dataset.categories.split(' ').includes(category); });
-    const empty = catalog.querySelector('[data-filter-empty]');
-    if (empty) empty.hidden = cards.some((card) => !card.hidden);
-    if (updateUrl) {
-      const url = new URL(location.href);
-      if (category === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', category);
-      history.replaceState(null, '', url);
-    }
-    const languageLink = document.querySelector('.language-toggle');
-    if (languageLink) {
-      const alternate = new URL(languageLink.href, location.origin);
-      if (category === 'all') alternate.searchParams.delete('category');
-      else alternate.searchParams.set('category', category);
-      languageLink.setAttribute('href', alternate.pathname + alternate.search);
-    }
-  }
-  buttons.forEach((button) => button.addEventListener('click', () => filter(button.dataset.filter, true)));
-  filter(new URLSearchParams(location.search).get('category') || 'all');
-}
-
 // The full image list remains native HTML without JavaScript.
 document.querySelectorAll('[data-study-viewer]').forEach(viewer => {
   const frames = [...viewer.querySelectorAll('[data-study-frame]')];

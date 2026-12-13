@@ -13,6 +13,7 @@ from rexileer_case_demos.priceflow import guard_priceflow_cache, priceflow_for_c
 from . import editions
 from .analytics import logger as analytics_logger
 from .analytics import public_path, record_event
+from .catalog import QUERY_LIMIT, browse, query_state, with_filters
 from .content import SERVICES, localize
 from .experience import FEATURED, LAB_COPY, SCENARIOS
 from .models import Project
@@ -153,9 +154,27 @@ def serve_page(request, lang):
     elif path in ("/projects", "/work"):
         template = "catalog"
         context["is_work"] = path == "/work"
-        context["selected"] = [
-            p for p in projects if p["featured"] != context["is_work"]
-        ]
+        query, category = query_state(request.GET)
+        base = context["work_url"] if context["is_work"] else context["projects_url"]
+        context["selected"] = browse(
+            projects, query=query, category=category, is_work=context["is_work"]
+        )
+        context.update(
+            catalog_query=query,
+            catalog_query_limit=QUERY_LIMIT,
+            catalog_category=category,
+            catalog_base=base,
+            catalog_total=len(projects),
+            catalog_clear=with_filters(base, category=category),
+            catalog_filters=[
+                {
+                    "selected": item["id"] == category,
+                    "label": item["label"],
+                    "url": with_filters(base, query, item["id"]),
+                }
+                for item in [{"id": "", "label": ui["all"]}, *context["categories"]]
+            ],
+        )
         context["title"] = (
             ui["work_title"] if context["is_work"] else ui["cases_title"]
         ) + " — Rexileer"

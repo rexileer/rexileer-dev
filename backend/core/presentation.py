@@ -1,8 +1,8 @@
 import json
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlencode
 
+from .catalog import query_state, with_filters
 from .content import CATEGORIES, SERVICES, UI, localize
 from .models import Project
 
@@ -70,6 +70,7 @@ def present_project(project, lang):
         "id": project.slug,
         "url": public_path(f"/projects/{project.slug}/", lang),
         "title": getattr(project, f"title_{lang}"),
+        "search_titles": (project.title_ru, project.title_en),
         "description": getattr(project, f"description_{lang}"),
         "detail": getattr(project, f"detail_{lang}"),
         "problem": getattr(project, f"problem_{lang}"),
@@ -140,11 +141,9 @@ def page_context(request, lang):
     path = request.path
     base_path = path[3:] if path.startswith("/en/") else path
     language_url = public_path(base_path, "ru" if lang == "en" else "en")
-    category = request.GET.get("category", "")
-    if base_path in ("/projects/", "/work/") and category in {
-        c["id"] for c in CATEGORIES
-    }:
-        language_url += "?" + urlencode({"category": category})
+    if base_path in ("/projects/", "/work/"):
+        query, category = query_state(request.GET)
+        language_url = with_filters(language_url, query, category)
     return {
         "lang": lang,
         "ui": localize(UI, lang),
