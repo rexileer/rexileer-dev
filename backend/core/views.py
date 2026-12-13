@@ -5,6 +5,7 @@ from pathlib import Path
 
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.utils.cache import add_never_cache_headers
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
 from rexileer_case_demos.gate import demo_for_case, guard_case_cache
@@ -216,6 +217,14 @@ def serve_page(request, lang):
     response = render(request, f"core/site/{template}.html", context)
     response["Content-Language"] = lang
     response["Cache-Control"] = "no-cache"
+    if template == "catalog":
+        if request.META.get("QUERY_STRING"):
+            # Arbitrary query URLs are not a cacheable catalogue variant.
+            add_never_cache_headers(response)
+        if "q" in request.GET:
+            request._skip_portfolio_visit_logging = True
+            # Preserve the query in intentional navigation, not browser referrers.
+            response["Referrer-Policy"] = "no-referrer"
     if template == "project":
         guard_case_cache(response, context["project"]["id"])
         guard_priceflow_cache(response, context["project"]["id"])

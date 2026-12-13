@@ -9,10 +9,12 @@ from .content import CATEGORIES
 CATEGORY_IDS = frozenset(category["id"] for category in CATEGORIES)
 QUERY_LIMIT = 80
 WORDS = re.compile(r"[\w+#]+", re.UNICODE)
+BITRIX24_ALIAS = re.compile(r"\b(?:bitrix|битрикс)[ -]*24\b")
 
 
 def _tokens(text):
-    return WORDS.findall(normalize("NFKC", text).casefold())
+    text = normalize("NFKC", text).casefold()
+    return WORDS.findall(BITRIX24_ALIAS.sub("bitrix24", text))
 
 
 def query_state(params):
@@ -47,7 +49,14 @@ def browse(projects, *, query, category, is_work):
             continue
         if words:
             index = _tokens(
-                " ".join((project["id"], *project["search_titles"], *project["tags"]))
+                " ".join(
+                    (
+                        project["id"],
+                        *project["search_titles"],
+                        *project["tags"],
+                        *project.get("search_context", ()),
+                    )
+                )
             )
             if not all(_matches(word, index) for word in words):
                 continue

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .catalog import query_state, with_filters
 from .content import CATEGORIES, SERVICES, UI, localize
+from .experience import FEATURED
 from .models import Project
 
 REGISTRY_PATH = Path(__file__).parent / "data" / "portfolio_projects.json"
@@ -71,6 +72,11 @@ def present_project(project, lang):
         "url": public_path(f"/projects/{project.slug}/", lang),
         "title": getattr(project, f"title_{lang}"),
         "search_titles": (project.title_ru, project.title_en),
+        "search_context": (
+            project.description_ru,
+            project.description_en,
+            *FEATURED.get(project.slug, {}).get("discipline", {}).values(),
+        ),
         "description": getattr(project, f"description_{lang}"),
         "detail": getattr(project, f"detail_{lang}"),
         "problem": getattr(project, f"problem_{lang}"),

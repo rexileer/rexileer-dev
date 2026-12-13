@@ -32,6 +32,8 @@ class VisitLoggingMiddleware(MiddlewareMixin):
             return HttpResponseNotFound()
 
     def process_response(self, request, response):
+        if getattr(request, "_skip_portfolio_visit_logging", False):
+            return response
         try:
             record_view(request, response)
         except Exception:

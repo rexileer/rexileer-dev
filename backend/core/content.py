@@ -124,8 +124,8 @@ UI = {
     "catalog_clear": pair("Очистить запрос", "Clear search"),
     "catalog_categories": pair("Категории проектов", "Project categories"),
     "catalog_search_scope": pair(
-        "Ищет по названию и стеку во всех проектах, включая архив.",
-        "Searches titles and technologies across all projects, including the archive.",
+        "Ищет по названию, описанию и стеку во всех проектах, включая архив.",
+        "Searches titles, descriptions and technologies across all projects, including the archive.",
     ),
     "catalog_found": pair("Найдено", "Found"),
     "catalog_of": pair("из", "of"),
