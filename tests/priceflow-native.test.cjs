@@ -58,15 +58,17 @@ function fixture(lang) {
     };
   }
   const fields = Object.fromEntries(
-    ['source', 'original', 'sku', 'row-subtotal', 'total', 'status', 'report', 'choices', 'download', 'reset']
+    ['source', 'original', 'sku', 'row-subtotal', 'total', 'status', 'report', 'trace', 'choices', 'download', 'reset']
       .map(key => [key, control()]),
   );
   let focused = null;
+  let scrolled = null;
   let downloaded = null;
   let blob = null;
   let failDownload = false;
   const radios = ['BR-0250', 'BR-1000'].map(value => control({
     value, checked: false, focus() { focused = this; },
+    scrollIntoView(options) { scrolled = [this, options.block, options.behavior]; },
   }));
   const root = {
     attributes: new Map(),
@@ -107,13 +109,13 @@ function fixture(lang) {
     },
   });
   return { root, fields, radios, fail: () => { failDownload = true; },
-    succeed: () => { failDownload = false; }, active: () => focused,
+    succeed: () => { failDownload = false; }, active: () => focused, scroll: () => scrolled,
     download: () => downloaded, bytes: () => blob.arrayBuffer() };
 }
 
 for (const lang of ['ru', 'en']) {
   test(`${lang}: empty state, choice, export error, retry and focus on reset`, async () => {
-    const { root, fields: f, radios, fail, succeed, active, download, bytes } = fixture(lang);
+    const { root, fields: f, radios, fail, succeed, active, scroll, download, bytes } = fixture(lang);
     const expectedTotal = new Intl.NumberFormat(lang, {
       style: 'currency', currency: 'RUB', currencyDisplay: lang === 'en' ? 'code' : 'symbol',
       maximumFractionDigits: 0,
@@ -121,10 +123,12 @@ for (const lang of ['ru', 'en']) {
     assert.equal(f.choices.disabled, false);
     assert.equal(f.total.textContent, '—');
     assert.equal(f.reset.disabled, true);
+    assert.equal(f.trace.hidden, true);
     assert.equal(f.download.disabled, true);
     radios[1].checked = true;
     radios[1].fire('change');
-    assert.equal(f.sku.textContent, 'BR-1000');
+    assert.equal(f.sku.textContent, lang === 'ru' ? 'BR-1000 · 1 кг' : 'BR-1000 · 1 kg');
+    assert.equal(f.trace.hidden, false);
     assert.equal(f.total.textContent, expectedTotal);
     assert.ok(f.report.textContent.includes(expectedTotal));
     assert.match(f.report.textContent, lang === 'en' ? /Selected 1 kg/ : /Выбрана фасовка 1 кг/);
@@ -133,7 +137,8 @@ for (const lang of ['ru', 'en']) {
     assert.equal(root.attributes.has('data-pf-error'), true);
     assert.equal(f.download.disabled, false);
     assert.match(f.report.textContent, lang === 'en' ? /try downloading again/ : /попробуйте скачать снова/);
-    assert.equal(f.sku.textContent, 'BR-1000');
+    assert.equal(f.sku.textContent, lang === 'ru' ? 'BR-1000 · 1 кг' : 'BR-1000 · 1 kg');
+    assert.equal(f.trace.hidden, false);
     assert.equal(radios[1].checked, true);
     succeed();
     f.download.fire('click');
@@ -142,10 +147,12 @@ for (const lang of ['ru', 'en']) {
     assert.deepEqual(Buffer.from(await bytes()), Buffer.from(makeCsv(lang, 'BR-1000')));
     f.reset.fire('click');
     assert.equal(active(), radios[0]);
+    assert.deepEqual(scroll(),[radios[0], 'nearest', 'instant']);
     assert.equal(radios.some(radio => radio.checked), false);
     assert.equal(f.download.disabled, true);
     assert.equal(f.total.textContent, '—');
     assert.match(f.report.textContent, lang === 'en' ? /Selection cleared/ : /Выбор сброшен/);
+    assert.equal(f.trace.hidden, true);
     assert.equal(f.source.textContent, f.original.textContent);
   });
 }

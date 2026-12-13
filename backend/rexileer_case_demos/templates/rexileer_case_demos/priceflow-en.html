@@ -2,7 +2,7 @@
   <header class="pf-native__header">
     <p class="eyebrow">PriceFlow AI / Interactive example</p>
     <h2 id="demo-priceflow-title">One line is missing a pack size</h2>
-    <p>The supplier listed the coffee and its price, but not the pack size. Choose a catalog item and see what goes into the summary.</p>
+    <p>The price list gives no pack size, so the app leaves the row unmatched. Pick the catalog item to see what the summary records.</p>
     <p class="pf-native__note">Sample data. The CSV is built in your browser. No files are uploaded or sent.</p>
   </header>
   <div class="pf-native__grid">
@@ -14,6 +14,7 @@
       </div>
       <fieldset class="pf-native__choices" data-pf-choices disabled>
         <legend>Choose a pack size</legend>
+        <p class="pf-native__help">On a real order, ask the supplier to confirm the pack size. For this example, try either option.</p>
         <div>
           <label>
             <input type="radio" name="pf-native-pack" value="BR-0250" data-pf-pack>
@@ -32,12 +33,13 @@
         <span class="pf-native__status" data-pf-status>2 of 3 rows matched</span>
       </div>
       <dl class="pf-native__facts">
-        <div><dt>Original name</dt><dd data-pf-original>Brazil</dd></div>
-        <div><dt>Catalog SKU</dt><dd data-pf-sku>—</dd></div>
+        <div><dt>From the price list, row 3</dt><dd data-pf-original>Brazil</dd></div>
+        <div><dt>SKU and pack size</dt><dd data-pf-sku>—</dd></div>
         <div><dt>Row subtotal</dt><dd data-pf-row-subtotal>—</dd></div>
         <div><dt>Total for three rows</dt><dd class="pf-native__total" data-pf-total>—</dd></div>
       </dl>
       <p class="pf-native__report" data-pf-report role="status" aria-atomic="true">Choose a pack size to see the total and enable the CSV export.</p>
+      <p class="pf-native__trace" data-pf-trace hidden>The row still has six packs at RUB 530 each. This choice changes only that row’s SKU and pack size.</p>
       <div class="pf-native__actions">
         <button type="button" class="button primary pf-native__download" data-pf-download disabled>Download CSV summary</button>
         <button type="button" class="button pf-native__reset" data-pf-reset disabled>Reset</button>

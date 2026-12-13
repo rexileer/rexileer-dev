@@ -107,3 +107,7 @@
   .pf-native .pf-native__choices label:has(input:checked) { border-color:Highlight }
   .pf-native .pf-native__actions .button:disabled { border-color:GrayText; color:GrayText }
 }
+
+.pf-native .pf-native__help,
+.pf-native .pf-native__trace { margin:0 0 .7rem; color:var(--pf-secondary); font-size:.82rem; line-height:1.55 }
+.pf-native .pf-native__trace[hidden] { display:none }

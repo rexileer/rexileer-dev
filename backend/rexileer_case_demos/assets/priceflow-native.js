@@ -71,7 +71,7 @@
     const moneyUI=new Intl.NumberFormat(lang,{style:'currency',currency:'RUB',currencyDisplay:lang==='en'?'code':'symbol',maximumFractionDigits:0});
     const price=minor=>moneyUI.format(minor/100);
     const inputs=[...root.querySelectorAll('[data-pf-pack]')];
-    const fields=Object.fromEntries(['source','original','sku','row-subtotal','total','status','report','choices','download','reset'].map(key=>[key,pick(key)]));
+    const fields=Object.fromEntries(['source','original','sku','row-subtotal','total','status','report','trace','choices','download','reset'].map(key=>[key,pick(key)]));
     let selected=null;
 
     function announce(text, error = false) {
@@ -84,7 +84,8 @@
       for(const field of inputs) field.checked=field.value===selected;
       fields.source.textContent=fields.original.textContent=c.original[1];
       fields.status.textContent=row?c.done:c.zero;
-      fields.sku.textContent=row?row.sku:'—';
+      fields.sku.textContent=row?row.sku+' · '+row.pack:'—';
+      fields.trace.hidden=!row;
       fields['row-subtotal'].textContent=row?price(row.subtotal):'—';
       fields.total.textContent=row?price(total):'—';
       fields.download.disabled=!row;
@@ -99,7 +100,11 @@
     fields.reset.addEventListener('click',()=>{
       selected=null;
       render(true);
-      inputs[0]?.focus({preventScroll:true});
+      const first = inputs[0];
+      first?.focus({preventScroll:true});
+      // Return the focused choice to the visible area, respecting the host's
+      // scroll padding for its fixed header and never animating focus movement.
+      first?.scrollIntoView({block:'nearest',behavior:'instant'});
     });
     fields.download.addEventListener('click',()=>{
       const content=makeCsv(lang,selected);
