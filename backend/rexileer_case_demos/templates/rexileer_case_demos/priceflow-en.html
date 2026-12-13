@@ -1,0 +1,48 @@
+<section class="pf-native" id="demo-priceflow" lang="en" data-pf-demo tabindex="-1" aria-labelledby="demo-priceflow-title">
+  <header class="pf-native__header">
+    <p class="eyebrow">PriceFlow AI / Interactive example</p>
+    <h2 id="demo-priceflow-title">One line is missing a pack size</h2>
+    <p>The supplier listed the coffee and its price, but not the pack size. Choose a catalog item and see what goes into the summary.</p>
+    <p class="pf-native__note">Sample data. The CSV is built in your browser. No files are uploaded or sent.</p>
+  </header>
+  <div class="pf-native__grid">
+    <section class="pf-native__panel" aria-labelledby="pf-source-heading">
+      <h3 id="pf-source-heading">Supplier row</h3>
+      <div class="pf-native__row">
+        <strong data-pf-source>Brazil</strong>
+        <span>Row 3 · 6 packs × RUB 530</span>
+      </div>
+      <fieldset class="pf-native__choices" data-pf-choices disabled>
+        <legend>Choose a pack size</legend>
+        <div>
+          <label>
+            <input type="radio" name="pf-native-pack" value="BR-0250" data-pf-pack>
+            <span><strong>250 g</strong><small>BR-0250</small></span>
+          </label>
+          <label>
+            <input type="radio" name="pf-native-pack" value="BR-1000" data-pf-pack>
+            <span><strong>1 kg</strong><small>BR-1000</small></span>
+          </label>
+        </div>
+      </fieldset>
+    </section>
+    <section class="pf-native__panel" aria-labelledby="pf-summary-heading">
+      <div class="pf-native__summary">
+        <h3 id="pf-summary-heading">Purchase summary</h3>
+        <span class="pf-native__status" data-pf-status>2 of 3 rows matched</span>
+      </div>
+      <dl class="pf-native__facts">
+        <div><dt>Original name</dt><dd data-pf-original>Brazil</dd></div>
+        <div><dt>Catalog SKU</dt><dd data-pf-sku>—</dd></div>
+        <div><dt>Row subtotal</dt><dd data-pf-row-subtotal>—</dd></div>
+        <div><dt>Total for three rows</dt><dd class="pf-native__total" data-pf-total>—</dd></div>
+      </dl>
+      <p class="pf-native__report" data-pf-report role="status" aria-atomic="true">Choose a pack size to see the total and enable the CSV export.</p>
+      <div class="pf-native__actions">
+        <button type="button" class="button primary pf-native__download" data-pf-download disabled>Download CSV summary</button>
+        <button type="button" class="button pf-native__reset" data-pf-reset disabled>Reset</button>
+      </div>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to choose a pack size and export the CSV.</noscript>
+</section>

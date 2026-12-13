@@ -82,7 +82,7 @@ jobs:
           node --check site/assets/js/lab-model.mjs
           node --check site/assets/js/process-lab.mjs
       - name: Check deterministic process models
-        run: node --test tests/lab-model.test.mjs
+        run: node --test tests/*.test.mjs tests/*.test.cjs
       - name: Collect static assets
         run: python backend/manage.py collectstatic --noinput
       - name: Run existing tests

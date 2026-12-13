@@ -9,6 +9,7 @@ SECRET_KEY = load_secret_key(os.environ)
 SECRET_KEY_FALLBACKS = []
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 PORTFOLIO_DEMOS_ENABLED = os.environ.get("PORTFOLIO_DEMOS_ENABLED", "0") == "1"
+PORTFOLIO_PRICEFLOW_ENABLED = os.environ.get("PORTFOLIO_PRICEFLOW_ENABLED", "0") == "1"
 PORTFOLIO_READY_LOCALES = frozenset(
     code.strip()
     for code in os.environ.get("PORTFOLIO_READY_LOCALES", "").split(",")
