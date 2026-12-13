@@ -1,4 +1,6 @@
 {% extends 'core/site/base.html' %}
+{% block main_attributes %} data-service-contact-alternate="{{ language_url }}"{% endblock %}
+{% block extra_scripts %}{{ block.super }}<script src="/assets/js/service-contact-language.js?v=1" defer></script>{% endblock %}
 {% block content %}
 <section class="page-hero service-hero shell">
   <a class="project-back" href="{{ services_url }}">← {{ ui.all_services }}</a>

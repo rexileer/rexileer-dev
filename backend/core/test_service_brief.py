@@ -66,3 +66,23 @@ class ServiceBriefTests(TestCase):
                 response = self.client.get(path, HTTP_DNT="1")
                 self.assertNotContains(response, "service-brief-link")
                 self.assertNotContains(response, "contact-lead service-brief")
+
+    def test_fragment_enhancement_is_limited_to_matched_service_details(self):
+        asset = "/assets/js/service-contact-language.js?v=1"
+        for path in self.examples:
+            if path == "/services/":
+                continue
+            for prefix, alternate in (("", "/en"), ("/en", "")):
+                with self.subTest(path=prefix + path):
+                    response = self.client.get(prefix + path, HTTP_DNT="1")
+                    self.assertContains(response, asset, count=1)
+                    self.assertContains(
+                        response, f'data-service-contact-alternate="{alternate + path}"'
+                    )
+                    self.assertContains(response, f'href="{alternate + path}"')
+                    self.assertNotContains(response, f'href="{alternate + path}#contact"')
+        for path in ("/", "/en/", "/services/", "/en/services/", "/projects/", "/en/work/"):
+            with self.subTest(path=path):
+                response = self.client.get(path, HTTP_DNT="1")
+                self.assertNotContains(response, asset)
+                self.assertNotContains(response, "data-service-contact-alternate")
