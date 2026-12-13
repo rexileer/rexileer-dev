@@ -30,6 +30,11 @@ UI = {
         "Расскажите, что сейчас приходится делать вручную.",
         "Tell me what you still do by hand.",
     ),
+    "intro_proof_label": pair("Пример", "Example"),
+    "intro_proof_meatbot": pair(
+        "MeatBot: учёт партий от сырья до выпуска",
+        "MeatBot: tracking batches from raw materials to finished output",
+    ),
     "lab_title": pair(
         "Как задача становится системой", "How a problem becomes a system"
     ),
@@ -74,8 +79,8 @@ UI = {
         "I build Python services, Telegram bots, data pipelines and AI integrations. I also take over existing projects: understand the code, fix what's broken and get the system running.",
     ),
     "home_seo": pair(
-        "Python-разработчик — backend, Telegram-боты и AI-интеграции | Rexileer",
-        "Python developer — backends, Telegram bots & AI integrations | Rexileer",
+        "Веб-сервисы, автоматизация, CRM и ИИ | Rexileer",
+        "Web Apps, Automation, CRM & AI | Rexileer",
     ),
     "services_seo": pair(
         "Разработка на Python — API, Telegram-боты, парсеры и AI | Rexileer",
@@ -196,8 +201,8 @@ UI = {
         "For new builds, existing projects and engineering roles.",
     ),
     "footer": pair(
-        "Python Backend / AI Integration Developer. От задачи — до работающей системы.",
-        "Python Backend / AI Integration Developer. From the problem to a working system.",
+        "Веб-сервисы, автоматизация, интеграции с CRM и ИИ.",
+        "Web apps, workflow automation, CRM and AI integrations.",
     ),
     "menu": pair("Открыть меню", "Open navigation"),
     "skip": pair("К содержимому", "Skip to content"),

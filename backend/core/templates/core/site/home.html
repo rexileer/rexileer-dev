@@ -2,6 +2,7 @@
 {% load case_presentation %}
 {% block extra_scripts %}
 <link rel="stylesheet" href="/assets/case-presentation.css" />
+<link rel="stylesheet" href="/assets/home-proof.css" />
 <link rel="preload" href="/assets/fonts/a30ddcd34970.woff2" as="font" type="font/woff2" crossorigin />
 {% if lang == 'ru' %}<link rel="preload" href="/assets/fonts/c268b459a932.woff2" as="font" type="font/woff2" crossorigin />{% endif %}
 <link rel="modulepreload" href="/assets/js/lab-model.mjs?v={{ asset_version }}" />
@@ -17,7 +18,11 @@
 {% block content %}
 <section class="intro shell" aria-labelledby="intro-title">
   <div class="intro-top"><div><p class="intro-kicker">{{ ui.intro_name }} <span>/</span> REXILEER</p><h1 id="intro-title">{{ ui.intro_title }} <em>{{ ui.intro_accent }}</em></h1></div>
-  <div class="intro-copy"><p>{{ ui.intro_copy }}</p><div class="hero-actions"><a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="hero">{{ ui.discuss }} <span aria-hidden="true">↗</span></a><a class="button secondary home-project-link" href="#cases">{{ ui.see_cases }} <span aria-hidden="true">↓</span></a><a class="intro-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="hero">Email ↗</a></div><p class="intro-hint">{{ ui.intro_hint }}</p></div></div>
+  <div class="intro-copy"><p>{{ ui.intro_copy }}</p><div class="hero-actions"><a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="hero">{{ ui.discuss }} <span aria-hidden="true">↗</span></a><a class="button secondary home-project-link" href="#cases">{{ ui.see_cases }} <span aria-hidden="true">↓</span></a><a class="intro-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="hero">Email ↗</a></div>{% if intro_proof %}
+    <p class="intro-hint home-proof">
+      <a href="{{ intro_proof.url }}"><span class="home-proof__label">{{ ui.intro_proof_label }}</span><span class="home-proof__title">{{ ui.intro_proof_meatbot }} <span aria-hidden="true">→</span></span></a>
+    </p>
+    {% else %}<p class="intro-hint">{{ ui.intro_hint }}</p>{% endif %}</div></div>
   <div class="intro-end"><span>{{ ui.home_demo_label }}</span><a href="#interactive-examples">{{ ui.home_demo_cta }} <span aria-hidden="true">↓</span></a></div>
 </section>
 <section class="featured-work shell case-edition" id="cases" tabindex="-1" aria-labelledby="selected-title">

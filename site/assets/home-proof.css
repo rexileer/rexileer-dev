@@ -1,0 +1,50 @@
+/* Replace the generic hint with one linked, verified case. */
+.intro-copy .home-proof {
+  margin-block: .45rem 0;
+  max-width: 35rem;
+  font-size: .79rem;
+  line-height: 1.36;
+}
+
+.home-proof > a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  min-height: 44px;
+  min-width: 0;
+  padding-block: .55rem;
+  color: #c1cbb1;
+  text-decoration: none;
+}
+
+.home-proof__label {
+  flex: none;
+  color: var(--lime);
+  font: .67rem/1.35 var(--mono);
+}
+
+.home-proof__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.home-proof__title > span {
+  display: inline-block;
+  margin-inline-start: .2em;
+  color: var(--lime);
+}
+
+.home-proof > a:hover {
+  color: var(--paper);
+}
+
+.home-proof > a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .home-proof > a:focus-visible { outline-color: Highlight; }
+}

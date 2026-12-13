@@ -1,12 +1,20 @@
-<section class="section contact-section shell" id="contact"{% if focus_target %} tabindex="-1" aria-labelledby="contact-title"{% endif %}>
+<section class="section contact-section shell{% if case_contact %} case-contact{% endif %}" id="contact"{% if focus_target %} tabindex="-1" aria-labelledby="contact-title"{% endif %}>
   <div class="contact-card" data-reveal>
-    <p class="eyebrow">{{ ui.contact_eyebrow }}</p>
+    {% if not case_contact %}<p class="eyebrow">{{ ui.contact_eyebrow }}</p>{% endif %}
     <h2{% if focus_target %} id="contact-title"{% endif %}>{{ contact_title|default:ui.contact_title }}</h2>
-    <p class="contact-lead">{{ contact_lead|default:ui.contact_lead }}</p>
+    {% if case_contact %}
+      <div class="case-contact-checklist">
+        <h3>{% if lang == 'en' %}What to include{% else %}Что написать{% endif %}</h3>
+        <ol>
+          <li>{% if lang == 'en' %}<strong>What happens today?</strong> Tell me which step is manual or where things break.{% else %}<strong>Что происходит сейчас?</strong> Напишите, какой шаг приходится делать вручную или где возникает ошибка.{% endif %}</li>
+          <li>{% if lang == 'en' %}<strong>What should change?</strong> Describe the result you need. For an existing project, include a link or a non-confidential example.{% else %}<strong>Что должно измениться?</strong> Опишите нужный результат. Для доработки добавьте ссылку или пример без закрытых данных.{% endif %}</li>
+        </ol>
+      </div>
+    {% else %}<p class="contact-lead">{{ contact_lead|default:ui.contact_lead }}</p>{% endif %}
     <div class="contact-links">
       <a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="contact">{{ ui.telegram }} <span aria-hidden="true">↗</span></a>
       <a class="button" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="{{ email_location|default:'contact' }}">rexileer@mail.ru <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="contact-hint">{{ ui.contact_hint }}</p>
+    {% if not case_contact %}<p class="contact-hint">{{ ui.contact_hint }}</p>{% endif %}
   </div>
 </section>

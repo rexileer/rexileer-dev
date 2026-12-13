@@ -72,6 +72,7 @@ def serve_page(request, lang):
     kind = "WebPage"
     extra = None
     if path == "/":
+        context["description"] = ui["intro_copy"]
         context["lab_copy"] = localize(LAB_COPY, lang)
         context["selected"] = [
             {**project, **localize(FEATURED[slug], lang)}
@@ -79,6 +80,14 @@ def serve_page(request, lang):
             for project in projects
             if project["id"] == slug
         ]
+        context["intro_proof"] = next(
+            (
+                project
+                for project in context["selected"]
+                if project["id"] == "meatbot-production-crm"
+            ),
+            None,
+        )
         context["scenarios"] = [
             {
                 **localize(scenario, lang),
