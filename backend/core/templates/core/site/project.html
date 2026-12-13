@@ -1,11 +1,38 @@
 {% extends 'core/site/base.html' %}
-{% block extra_scripts %}{{ block.super }}{% if case_demo %}{% include "rexileer_case_demos/case-head.html" %}{% endif %}{% endblock %}
+{% load case_presentation %}
+{% block extra_scripts %}{{ block.super }}<link rel="stylesheet" href="/assets/case-presentation.css" />{% if case_demo %}{% include "rexileer_case_demos/case-head.html" %}{% endif %}{% endblock %}
 {% block content %}
-<article class="study shell">
-  <header class="study-header"><div class="study-overline"><a class="study-back" href="{{ projects_url }}">← {{ ui.back }}</a><p class="eyebrow">{{ project.category_label }}</p></div><div class="study-heading"><h1>{{ project.title }}</h1><div><p>{{ project.description }}</p><a class="text-link" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="project">{{ ui.similar }} ↗</a><a class="study-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="project">Email ↗</a>{% if case_demo %}{% include "rexileer_case_demos/case-actions.html" %}{% endif %}</div></div></header>
-  <div class="study-opening"><aside class="study-brief"><section><span>01 / {{ ui.problem }}</span><p>{{ project.problem }}</p></section><section><span>02 / {{ ui.role }}</span><p>{{ project.role }}</p></section><section><span>03 / {{ ui.implemented }}</span><p>{{ project.result }}</p></section><div class="tag-list">{% for tag in project.tags|slice:':6' %}<span class="tag">{{ tag }}</span>{% endfor %}</div></aside>
-  <section class="study-viewer" data-study-viewer aria-label="{{ ui.screens }}"><div class="study-viewer-head"><h2>{% if project.cover.url or project.media %}{{ ui.screens }}{% else %}{{ ui.technical_view }}{% endif %}</h2><span aria-hidden="true">↗</span></div><p class="study-viewer-hint">{% if project.cover.url or project.media %}{{ ui.screens_hint }}{% else %}{{ ui.technical_hint }}{% endif %}</p>
-    {% if project.cover.url %}<figure class="study-frame" id="screen-cover" data-study-frame><a class="cover-zoom" href="{{ project.cover.url }}" data-gallery data-caption="{{ project.cover.alt }}" aria-label="{{ ui.gallery_hint }} {{ project.title }}">{% include 'core/site/includes/image.html' with asset=project.cover eager=True large=True %}<span class="gallery-zoom" aria-hidden="true">⤢</span></a><figcaption><strong>{{ project.title }}</strong>{% if project.cover.note %}<span>{{ project.cover.note }}</span>{% endif %}</figcaption></figure>{% elif not project.media %}<div class="study-no-screen">{% include 'core/site/includes/image.html' with asset=project.cover %}</div>{% endif %}
+<article class="study shell study-edition">
+  <header class="study-header">
+    <div class="study-overline"><a class="study-back" href="{{ projects_url }}">← {{ ui.back }}</a><p class="eyebrow">{{ project.category_label }}</p></div>
+    <div class="study-heading study-edition__heading">
+      <div>
+        <h1>{{ project.title }}</h1>
+        {% if project.description %}<p class="study-edition__description">{{ project.description }}</p>{% endif %}
+      </div>
+      {% if project.result or project.card_result %}
+        <div class="case-edition__outcome">
+          <span>{{ ui.result }}</span>
+          <p>{{ project.result|default:project.card_result }}</p>
+        </div>
+      {% endif %}
+      <div class="study-edition__actions{% if case_demo %} study-edition__actions--demo{% endif %}">
+        {% if case_demo %}{% include "rexileer_case_demos/case-actions.html" %}{% endif %}
+        <a class="button{% if not case_demo %} primary{% endif %} study-edition__contact" href="#contact">{{ ui.similar }} <span aria-hidden="true">↓</span></a>
+        {% if project.cover.url or project.media %}
+          <a class="{% if case_demo %}text-link study-edition__screens-text{% else %}button{% endif %}" href="#screens">{{ ui.screens }} <span aria-hidden="true">↓</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="study-opening">
+    <aside class="study-brief">
+      {% if project.problem %}<section><span>01 / {{ ui.problem }}</span><p>{{ project.problem }}</p></section>{% endif %}
+      {% if project.role %}<section><span>02 / {{ ui.role }}</span><p>{{ project.role }}</p></section>{% endif %}
+      <div class="tag-list">{% for tag in project.tags|slice:':6' %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+    </aside>
+  <section class="study-viewer" id="screens" tabindex="-1" data-study-viewer aria-label="{{ ui.screens }}"><div class="study-viewer-head"><h2>{% if project.cover.url or project.media %}{{ ui.screens }}{% else %}{{ ui.technical_view }}{% endif %}</h2><span aria-hidden="true">↗</span></div><p class="study-viewer-hint">{% if project.cover.url or project.media %}{{ ui.screens_hint }}{% else %}{{ ui.technical_hint }}{% endif %}</p>
+    {% if project.cover.url %}{% cover_title project.cover.url lang project.title as screen_title %}<figure class="study-frame" id="screen-cover" data-study-frame><a class="cover-zoom" href="{{ project.cover.url }}" data-gallery data-caption="{{ screen_title }}" aria-label="{% enlarge_image lang %}: {{ screen_title }}">{% include 'core/site/includes/image.html' with asset=project.cover eager=True large=True %}<span class="gallery-zoom" aria-hidden="true">⤢</span></a><figcaption><strong>{{ screen_title }}</strong>{% if project.cover.note %}<span>{{ project.cover.note }}</span>{% endif %}</figcaption></figure>{% elif not project.media %}<div class="study-no-screen">{% include 'core/site/includes/image.html' with asset=project.cover %}</div>{% endif %}
     {% for item in project.media %}<figure class="study-frame" id="screen-{{ forloop.counter }}" data-study-frame>{% if item.type == 'video' %}<video src="{{ item.url }}" controls preload="metadata"></video>{% else %}<a class="cover-zoom" href="{{ item.url }}" data-gallery data-caption="{{ item.caption }}" aria-label="{{ item.caption }}"><img src="{{ item.url }}" {% if item.srcset %}srcset="{{ item.srcset }}" sizes="(max-width: 760px) calc(100vw - 28px), 850px"{% endif %} alt="{{ item.caption }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async" /><span class="gallery-zoom" aria-hidden="true">⤢</span></a>{% endif %}<figcaption><strong>{{ item.caption }}</strong>{% if item.note %}<span>{{ item.note }}</span>{% endif %}</figcaption></figure>{% endfor %}
     <div class="study-screen-tabs" data-study-tabs role="tablist" aria-label="{{ ui.screens }}" hidden></div>
   </section></div>
@@ -14,5 +41,5 @@
 {% if case_demo %}{% include "rexileer_case_demos/case-body.html" %}{% endif %}  <section class="study-handover"><div><p class="eyebrow">{{ ui.stack }}</p><div class="tag-list">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>{% for link in project.links %}<a class="text-link" href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}{{ link.label.en }}{% else %}{{ link.label.ru }}{% endif %} ↗</a>{% endfor %}</div><p>{{ ui.case_inquiry }}</p></section>
   <nav class="project-next" aria-label="{{ ui.next }}"><a href="{{ next_project.url }}"><div><span>{{ ui.next }}</span><strong>{{ next_project.title }}</strong></div><i aria-hidden="true">→</i></a></nav>
 </article>
-{% include 'core/site/includes/contact.html' %}
+{% include 'core/site/includes/contact.html' with focus_target=True email_location="project" %}
 {% endblock %}

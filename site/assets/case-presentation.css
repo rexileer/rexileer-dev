@@ -1,0 +1,227 @@
+/* Presentation-only, layered over the current public site. */
+.case-edition,
+.study-edition #screens,
+.study-edition + #contact {
+  scroll-margin-block: .5rem;
+}
+
+#cases .case-preview.featured-project {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "intro visual" "context visual";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: 22px;
+  margin: 0;
+  padding: clamp(24px, 4vw, 50px) 0;
+  align-items: start;
+}
+
+#cases .case-preview:first-of-type {
+  padding-inline: clamp(14px, 3vw, 38px);
+  border-color: #536342;
+  background: #192016;
+}
+
+.case-preview__intro {
+  grid-area: intro;
+}
+
+.case-preview__intro,
+.case-preview__visual,
+.case-preview__context,
+.study-edition__heading > *,
+.study-edition__actions .button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.case-preview__kicker {
+  margin: 0 0 10px;
+  color: #b6c3a5;
+  font: .7rem/1.45 var(--mono);
+}
+
+.case-preview h3 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(1.5rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.case-edition__outcome {
+  border-inline-start: 2px solid var(--lime);
+  padding-inline-start: clamp(12px, 2vw, 20px);
+  overflow-wrap: anywhere;
+}
+
+.case-preview .case-edition__outcome {
+  margin-block: 18px;
+}
+
+.case-edition__outcome > span {
+  display: block;
+  margin-block-end: 6px;
+  color: var(--lime);
+  font: .7rem/1.35 var(--mono);
+  text-transform: uppercase;
+}
+
+.case-edition__outcome > p,
+.study-edition__heading .case-edition__outcome > p {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  font-weight: 550;
+  line-height: 1.42;
+}
+
+.case-preview__visual {
+  grid-area: visual;
+}
+
+.case-preview__visual figcaption strong,
+.case-preview__visual figcaption > span {
+  display: block;
+}
+
+.case-preview__visual figcaption strong,
+.study-edition .study-frame figcaption strong {
+  color: var(--paper);
+  font: 600 .85rem/1.45 var(--sans);
+}
+
+.case-preview__visual figcaption > span,
+.study-edition .study-frame figcaption > span {
+  margin-block-start: 4px;
+  color: #b6c3a5;
+  font-size: .68rem;
+  line-height: 1.4;
+}
+
+.case-preview__context {
+  grid-area: context;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.case-preview__context dt {
+  color: #acbb9a;
+  font: .7rem/1.4 var(--mono);
+}
+
+.case-preview__context dd {
+  margin: 3px 0 0;
+  color: #c1cbb1;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.study-edition__heading {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px clamp(28px, 5vw, 78px);
+  align-items: start;
+}
+
+.study-edition__heading .study-edition__description {
+  margin: .75rem 0 0;
+  font-size: .95rem;
+}
+
+.study-edition__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.case-preview__link,
+.study-edition__actions .button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+  line-height: 1.25;
+}
+
+.case-preview__link {
+  border-color: #758460;
+}
+
+.case-preview__link > span {
+  color: var(--lime);
+}
+
+.case-edition :is(a,button):focus-visible,
+.study-edition :is(a,button):focus-visible,
+.study-edition + #contact a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  #cases .case-preview.featured-project {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "visual" "context";
+    grid-template-rows: auto;
+  }
+
+  .study-edition__heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .case-preview__kicker {
+    margin-bottom: 7px;
+  }
+
+  .case-preview .case-edition__outcome {
+    margin-block: 14px;
+  }
+
+  .study-edition__actions .button {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.case-edition, .study-edition) {
+    scroll-behavior: auto;
+  }
+}
+
+/* The native demo is the first action when present; its own styles remain independent. */
+.study-edition__actions--demo > a[href^="#demo-"] {
+  color: var(--ink);
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+.study-edition__actions--demo > a[href^="#demo-"]:hover {
+  background: #e3ff70;
+}
+
+.study-edition__actions .study-edition__screens-text {
+  min-height: 44px;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: .5rem;
+}
+
+@media (forced-colors: active) {
+  .case-edition :is(a,button):focus-visible,
+  .study-edition :is(a,button):focus-visible,
+  .study-edition + #contact a:focus-visible {
+    outline-color: Highlight;
+  }
+}

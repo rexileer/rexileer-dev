@@ -1,3 +1,4 @@
+{% load case_presentation %}
 <!doctype html>
 <html lang="{{ lang }}">
   <head>
@@ -53,11 +54,11 @@
             <section><h2>{{ copy.sections.problem }}</h2><p>{{ project.problem }}</p></section>
             <section><h2>{{ copy.sections.solution }}</h2><p>{{ project.solution }}</p></section>
           </div>
-          {% if project.cover %}
+          {% if project.cover %}{% cover_title project.cover.url lang "" as screen_title %}
           <div class="study-viewer">
             <figure class="study-frame">
-              <a href="{{ project.cover.url }}">{% include 'core/site/includes/image.html' with asset=project.cover eager=True large=True %}</a>
-              <figcaption>{{ ui.image }}</figcaption>
+              <a href="{{ project.cover.url }}"{% if screen_title %} aria-label="{% enlarge_image lang %}: {{ screen_title }}"{% endif %}>{% include 'core/site/includes/image.html' with asset=project.cover eager=True large=True %}</a>
+              <figcaption>{% if screen_title %}<strong>{{ screen_title }}</strong><span>{{ ui.image }}</span>{% else %}{{ ui.image }}{% endif %}</figcaption>
             </figure>
           </div>
           {% endif %}

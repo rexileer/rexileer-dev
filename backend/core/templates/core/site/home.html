@@ -1,5 +1,7 @@
 {% extends 'core/site/base.html' %}
+{% load case_presentation %}
 {% block extra_scripts %}
+<link rel="stylesheet" href="/assets/case-presentation.css" />
 <link rel="preload" href="/assets/fonts/a30ddcd34970.woff2" as="font" type="font/woff2" crossorigin />
 {% if lang == 'ru' %}<link rel="preload" href="/assets/fonts/c268b459a932.woff2" as="font" type="font/woff2" crossorigin />{% endif %}
 <link rel="modulepreload" href="/assets/js/lab-model.mjs?v={{ asset_version }}" />
@@ -18,12 +20,30 @@
   <div class="intro-copy"><p>{{ ui.intro_copy }}</p><div class="hero-actions"><a class="button primary" href="https://t.me/rexileer" target="_blank" rel="noopener noreferrer" data-event="telegram_click" data-location="hero">{{ ui.discuss }} <span aria-hidden="true">↗</span></a><a class="button secondary home-project-link" href="#cases">{{ ui.see_cases }} <span aria-hidden="true">↓</span></a><a class="intro-email" href="mailto:rexileer@mail.ru" data-event="email_click" data-location="hero">Email ↗</a></div><p class="intro-hint">{{ ui.intro_hint }}</p></div></div>
   <div class="intro-end"><span>{{ ui.home_demo_label }}</span><a href="#interactive-examples">{{ ui.home_demo_cta }} <span aria-hidden="true">↓</span></a></div>
 </section>
-<section class="featured-work shell" id="cases" aria-labelledby="selected-title">
+<section class="featured-work shell case-edition" id="cases" tabindex="-1" aria-labelledby="selected-title">
   <div class="editorial-head"><p class="eyebrow">{{ ui.selected }}</p><h2 id="selected-title">{{ ui.selected_title }}</h2><p>{{ ui.cases_lead }}</p></div>
-  {% for project in selected %}<article class="featured-project featured-project--{{ forloop.counter }}">
-    <div class="featured-heading"><span class="featured-index" aria-hidden="true">0{{ forloop.counter }}</span><div><p class="featured-discipline">{{ project.discipline }}</p><h3>{{ project.headline|linebreaksbr }}</h3><a class="featured-name" href="{{ project.url }}" data-event="case_open" data-location="cases">{{ project.title }} ↗</a></div></div>
-    <figure class="featured-visual">{% if project.cover.url %}<a href="{{ project.cover.url }}" data-gallery data-caption="{{ project.cover.alt }}" class="cover-zoom" aria-label="{{ ui.gallery_hint }} {{ project.title }}">{% include 'core/site/includes/image.html' with asset=project.cover large=True %}<span class="gallery-zoom" aria-hidden="true">⤢</span></a>{% else %}{% include 'core/site/includes/image.html' with asset=project.cover %}{% endif %}{% if project.cover.note %}<figcaption>{{ project.cover.note }}</figcaption>{% endif %}</figure>
-    <div class="featured-story"><dl><div><dt>{{ ui.problem }}</dt><dd>{{ project.card_problem }}</dd></div><div><dt>{{ ui.role }}</dt><dd>{{ project.work }}</dd></div><div><dt>{{ ui.implemented }}</dt><dd>{{ project.card_result }}</dd></div></dl><a class="featured-link" href="{{ project.url }}" data-event="case_open" data-location="cases">{{ ui.read_case }} <span aria-hidden="true">→</span></a></div>
+  {% for project in selected %}<article class="featured-project case-preview" aria-labelledby="case-{{ project.id }}">
+    <div class="case-preview__intro">
+      <p class="case-preview__kicker">{{ project.discipline }}</p>
+      <h3 id="case-{{ project.id }}">{{ project.title }}</h3>
+      {% if project.card_result %}
+        <div class="case-edition__outcome">
+          <span>{{ ui.result }}</span>
+          <p>{{ project.card_result }}</p>
+        </div>
+      {% endif %}
+      <a class="button case-preview__link" href="{{ project.url }}" aria-describedby="case-{{ project.id }}" data-event="case_open" data-location="cases">{{ ui.read_case }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% if project.cover.url %}{% cover_title project.cover.url lang project.cover.alt as screen_title %}
+      <figure class="featured-visual case-preview__visual">
+        <a href="{{ project.cover.url }}" class="cover-zoom" data-gallery data-caption="{{ screen_title }}" aria-label="{% enlarge_image lang %}: {{ screen_title }}">{% include 'core/site/includes/image.html' with asset=project.cover large=True %}<span class="gallery-zoom" aria-hidden="true">⤢</span></a>
+        <figcaption><strong>{{ screen_title }}</strong>{% if project.cover.note %}<span>{{ project.cover.note }}</span>{% endif %}</figcaption>
+      </figure>
+    {% endif %}
+    <dl class="case-preview__context">
+      {% if project.card_problem %}<div><dt>{{ ui.problem }}</dt><dd>{{ project.card_problem }}</dd></div>{% endif %}
+      {% if project.work %}<div><dt>{{ ui.role }}</dt><dd>{{ project.work }}</dd></div>{% endif %}
+    </dl>
   </article>{% endfor %}
   <div class="featured-more"><p>{% if lang == 'en' %}Different domains. The same care for the system.{% else %}Разные задачи. Внимание к системе — то же.{% endif %}</p><a class="button" href="{{ projects_url }}">{{ ui.all_cases }} →</a><a class="text-link" href="{{ work_url }}">{{ ui.work }} ↗</a></div>
 </section>
