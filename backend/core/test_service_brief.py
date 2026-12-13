@@ -80,8 +80,17 @@ class ServiceBriefTests(TestCase):
                         response, f'data-service-contact-alternate="{alternate + path}"'
                     )
                     self.assertContains(response, f'href="{alternate + path}"')
-                    self.assertNotContains(response, f'href="{alternate + path}#contact"')
-        for path in ("/", "/en/", "/services/", "/en/services/", "/projects/", "/en/work/"):
+                    self.assertNotContains(
+                        response, f'href="{alternate + path}#contact"'
+                    )
+        for path in (
+            "/",
+            "/en/",
+            "/services/",
+            "/en/services/",
+            "/projects/",
+            "/en/work/",
+        ):
             with self.subTest(path=path):
                 response = self.client.get(path, HTTP_DNT="1")
                 self.assertNotContains(response, asset)
