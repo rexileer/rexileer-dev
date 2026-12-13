@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0c0a">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="{% url 'dispatch-css' %}">
+  <script type="module" src="{% url 'dispatch-js' %}"></script>
+  <title>Выезд без накладок · Rexileer</title>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/">rexileer<span>.dev</span></a>
+    <span class="overline">Интерактив / На тестовых данных</span>
+  </header>
+  <main>
+    <header class="hero">
+      <h1>Выезд без накладок</h1>
+      <p>Подберите время для одной бригады: нужно закончить работу в окне визита и успеть на следующий выезд.</p>
+    </header>
+    <div class="work" data-dispatch-demo>
+      <section class="choice" aria-label="Выбор времени визита">
+        <fieldset data-dispatch-choices disabled>
+          <legend>Во сколько начать?</legend>
+          <div class="slots">
+            <label><input type="radio" name="start" value="660" checked><span class="slot-block">11:00</span></label>
+            <label><input type="radio" name="start" value="720"><span class="slot-block">12:00</span></label>
+            <label><input type="radio" name="start" value="795"><span class="slot-block">13:15</span></label>
+          </div>
+        </fieldset>
+        <button class="reset" id="reset" type="button" disabled>Сбросить время</button>
+        <details class="scenario" id="scenario" hidden>
+          <summary>Проверить другое окно визита</summary>
+          <label><input id="short-window" type="checkbox"> Сократить окно визита до 12:45</label>
+        </details>
+      </section>
+      <section class="board" id="board" data-state="blocked" aria-labelledby="board-title">
+        <h2 id="board-title">Проверка расписания</h2>
+        <div class="decision" id="result" data-state="blocked">
+          <div role="status" aria-atomic="true">
+            <div class="result-head">
+              <strong id="verdict">11:00 не подходит</strong>
+              <span id="window">Визит: 11:00–12:30</span>
+            </div>
+            <ul id="reasons"><li>Бригада освободится в 11:00 и с учётом дороги приедет только в 11:30.</li></ul>
+            <p class="arrival" id="arrival" hidden></p>
+            <p class="feasible" id="feasible">С учётом всех условий можно начать с 11:30 до 12:30.</p>
+          </div>
+          <button id="try" class="try" type="button" hidden>Выбрать 12:00</button>
+        </div>
+        <figure class="chart" aria-hidden="true">
+          <svg viewBox="0 0 640 137" width="640" height="137" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <rect width="9" height="9" fill="#222c1c"/><path d="M1 0v9" stroke="#90a576" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <path class="guide" d="M46 29v103M163 29v103M279 29v103M396 29v103M513 29v103M600 29v103"/>
+            <path class="next-guide" d="M513 29v102"/>
+            <g class="tick" text-anchor="middle">
+              <text x="46" y="21">11:00</text><text x="163" y="21">12:00</text><text x="279" y="21">13:00</text>
+              <text x="396" y="21">14:00</text><text x="513" y="21">15:00</text>
+            </g>
+            <rect id="customer" x="46" y="38" width="350" height="19" rx="3"/>
+            <rect id="inbound" x="46" y="67" width="58" height="12" rx="2"/>
+            <rect id="visit" x="46" y="89" width="175" height="16" rx="3"/>
+            <rect id="outbound" x="221" y="113" width="87" height="9" rx="2"/>
+            <circle id="arrival-point" cx="308" cy="117.5" r="6"/>
+          </svg>
+          <figcaption class="legend">
+            <span><i></i>Окно визита</span>
+            <span class="visit"><i></i>Работа</span>
+            <span class="road"><i></i>Дорога</span>
+            <span class="next"><i></i>Следующий выезд</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="rules" aria-labelledby="conditions">
+        <h2 id="conditions">Условия примера</h2>
+        <dl>
+          <div><dt>Предыдущий выезд до</dt><dd>11:00</dd></div>
+          <div><dt>Дорога к визиту</dt><dd>30 мин</dd></div>
+          <div><dt>Окно визита</dt><dd id="customer-window">11:00–14:00</dd></div>
+          <div><dt>Длительность работы</dt><dd>1 ч 30 мин</dd></div>
+          <div><dt>Дорога до следующего</dt><dd>45 мин</dd></div>
+          <div><dt>Следующий выезд в</dt><dd>15:00</dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="end-note">Проверка только в браузере. Выезд не бронируется, выбор не сохраняется.</p>
+    <noscript><p class="end-note">Показан пример для 11:00. Включите JavaScript, чтобы проверить другие варианты.</p></noscript>
+  </main>
+</body>
+</html>

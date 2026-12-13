@@ -1,3 +1,4 @@
+from core.dispatch import dispatch
 from core.editions import LANGUAGES, serve_edition
 from core.language_preference import language_region, localized_home
 from core.views import (
@@ -12,6 +13,19 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 
 urlpatterns = [
+    path("labs/dispatch/", dispatch, name="dispatch-demo"),
+    path(
+        "labs/dispatch/dispatch.css",
+        dispatch,
+        {"asset": "dispatch.css"},
+        name="dispatch-css",
+    ),
+    path(
+        "labs/dispatch/dispatch.mjs",
+        dispatch,
+        {"asset": "dispatch.mjs"},
+        name="dispatch-js",
+    ),
     path("_case-demo/", include("rexileer_case_demos.urls")),
     path("admin/", admin.site.urls),
     path("api/site-data/", site_data),
