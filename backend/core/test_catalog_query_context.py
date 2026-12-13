@@ -21,7 +21,8 @@ class CatalogQueryContextTest(TestCase):
                     self.case_ids(prefix, "Bitrix24 CRM"), ["ai-consultant-bitrix-rag"]
                 )
                 self.assertEqual(
-                    self.case_ids(prefix, "CRM Битрикс 24"), ["ai-consultant-bitrix-rag"]
+                    self.case_ids(prefix, "CRM Битрикс 24"),
+                    ["ai-consultant-bitrix-rag"],
                 )
                 self.assertEqual(
                     self.case_ids(prefix, "PriceFlow Excel"), ["priceflow-ai"]
