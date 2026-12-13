@@ -64,7 +64,7 @@
   margin: .12em 0 0;
   accent-color: var(--lime, auto);
 }
-:where(.mb-native) .mb-native__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .75rem; margin-top: auto }
+:where(.mb-native) .mb-native__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .75rem }
 :where(.mb-native) .mb-native__actions button { line-height: 1.35; min-height: 44px; max-width: 100%; white-space: normal }
 :where(.mb-native) .mb-native__actions button:disabled { opacity: .66; cursor: not-allowed }
 :where(.mb-native) .mb-native__reset {
@@ -101,8 +101,37 @@
   overflow-wrap: anywhere;
 }
 :where(.mb-native) .mb-native__message { min-height: 2.8em }
+.mb-native .mb-native__feedback { min-width: 0; margin-top: auto }
+/* The detailed office summary remains beside the controls on wide screens.
+   Keep one live region across layouts; on narrow screens show it by the button. */
+.mb-native .mb-native__action-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 @media (max-width: 650px) {
   :where(.mb-native) .mb-native__layout { grid-template-columns: minmax(0, 1fr) }
+  .mb-native .mb-native__action-status {
+    position: static;
+    width: auto;
+    height: auto;
+    min-height: 3em;
+    margin-block-end: .38rem;
+    padding-block: .42rem;
+    border-block-start: 1px solid var(--mb-border);
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: .88rem;
+    line-height: 1.45;
+  }
+  .mb-native[data-mb-state="lost"] .mb-native__action-status { color: var(--orange, currentColor) }
+  .mb-native[data-mb-state="done"] .mb-native__action-status { color: var(--lime, currentColor) }
 }
 @media (forced-colors: active) {
   :where(.mb-native) .mb-native__side, :where(.mb-native) .mb-native__facts { border-color: CanvasText }

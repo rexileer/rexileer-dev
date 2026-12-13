@@ -4,6 +4,10 @@
     ru: {
       locale: 'ru-RU', kg: 'кг', start: 'Подтвердить 26 кг', retry: 'Повторить отправку',
       ready: 'Ожидает отправки', lost: 'Ответ не дошёл', done: 'Принято',
+      waiting: 'Офис пока не получил партию.',
+      accepted: 'Принято: {count} акт · {net} нетто.',
+      lostReply: 'Ответ не дошёл. В офисе: {count} акт · {net} нетто.',
+      replayed: 'Повтор принят. В офисе всё ещё {count} акт · {net} нетто.',
       empty: 'Акт приёмки появится после отправки.',
       saved: 'Офис сохранил один акт приёмки. Цех получил ответ.',
       missing: 'Офис сохранил акт приёмки, но цех не получил ответ. Повторите отправку.',
@@ -12,6 +16,10 @@
     en: {
       locale: 'en-GB', kg: 'kg', start: 'Confirm 26 kg', retry: 'Resend',
       ready: 'Waiting for submission', lost: 'Reply lost', done: 'Received',
+      waiting: 'The office has not received the batch yet.',
+      accepted: 'Received: {count} receipt · {net} net.',
+      lostReply: 'Reply lost. The office has {count} receipt · {net} net.',
+      replayed: 'Resend received. Still {count} receipt · {net} net.',
       empty: 'The receipt will appear when you submit the weight.',
       saved: 'The office saved one receipt. The shop floor got a reply.',
       missing: 'The office saved the receipt, but the reply didn’t reach the shop floor. Resend the batch.',
@@ -21,7 +29,7 @@
 
   function bind(root) {
     const find = name => root.querySelector('[data-mb-' + name + ']');
-    const parts = ['break', 'send', 'reset', 'phase', 'count', 'net', 'message'];
+    const parts = ['break', 'send', 'reset', 'phase', 'count', 'net', 'message', 'action-status', 'feedback'];
     const elements = Object.fromEntries(parts.map(name => [name, find(name)]));
     if (parts.some(name => !elements[name])) return;
     const words = text[root.getAttribute('lang')] || text.ru;
@@ -36,8 +44,19 @@
       elements.send.textContent = confirmed ? words.retry : words.start;
       elements.phase.textContent = words[phase];
       elements.count.textContent = office.size;
-      elements.net.textContent = confirmed ? number.format(confirmed.netGrams / 1000) + ' ' + words.kg : '—';
+      const net = confirmed ? number.format(confirmed.netGrams / 1000) + ' ' + words.kg : '—';
+      elements.net.textContent = net;
+      const status = !confirmed ? words.waiting : phase === 'lost' ? words.lostReply
+        : detail === 'same' ? words.replayed : words.accepted;
+      const live = elements['action-status'];
+      const expanded = status.replace('{count}', office.size).replace('{net}', net);
+      if (live.textContent !== expanded) live.textContent = expanded;
       elements.message.textContent = words[detail];
+      // On narrow screens the updated message can wrap and move the button.
+      // Keep the result and the still-focused action in the same viewport.
+      if (phase !== 'ready') {
+        elements.feedback.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
     }
 
     elements.send.addEventListener('click', () => {
@@ -54,6 +73,8 @@
       office.clear();
       elements.break.checked = false;
       render('ready', 'empty');
+      elements.break.focus({ preventScroll: true });
+      elements.break.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
     render('ready', 'empty');
     elements.send.disabled = elements.reset.disabled = false;

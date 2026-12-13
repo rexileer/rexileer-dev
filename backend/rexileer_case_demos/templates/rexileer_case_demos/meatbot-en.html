@@ -1,16 +1,19 @@
 <section id="demo-meatbot" class="mb-native" lang="en" data-mb-demo tabindex="-1" aria-labelledby="demo-meatbot-title">
   <header class="mb-native__head">
     <h2 id="demo-meatbot-title">Receive a batch</h2>
-    <p>Confirm the weight and resend if the shop floor doesn’t get a reply.</p>
+    <p>Simulate a lost reply, confirm the weight, then resend the same batch. Check whether the office still has one receipt and the same weight.</p>
     <p class="mb-native__note">Interactive simulation with fictional data. It does not connect to MeatBot or a live CRM.</p>
   </header>
   <div class="mb-native__layout">
     <div class="mb-native__side" role="group" aria-label="Shop floor controls">
       <p class="mb-native__batch"><strong>Batch T-041</strong><span>26 kg gross · 1.5 kg tare</span></p>
-      <label class="mb-native__check"><input type="checkbox" data-mb-break disabled> Drop the reply after saving</label>
-      <div class="mb-native__actions">
-        <button type="button" class="button primary mb-native__start" data-mb-send disabled>Confirm 26 kg</button>
-        <button type="button" class="mb-native__reset" data-mb-reset disabled>Reset</button>
+      <label class="mb-native__check"><input type="checkbox" data-mb-break disabled> Simulate a lost reply</label>
+      <div class="mb-native__feedback" data-mb-feedback>
+        <p class="mb-native__action-status" data-mb-action-status role="status" aria-atomic="true">The office has not received the batch yet.</p>
+        <div class="mb-native__actions">
+          <button type="button" class="button primary mb-native__start" data-mb-send disabled>Confirm 26 kg</button>
+          <button type="button" class="mb-native__reset" data-mb-reset disabled>Reset</button>
+        </div>
       </div>
     </div>
     <div class="mb-native__side" role="group" aria-label="Office summary">
@@ -19,7 +22,7 @@
         <div><dt>Records</dt><dd data-mb-count>0</dd></div>
         <div><dt>Net received</dt><dd data-mb-net>—</dd></div>
       </dl>
-      <p class="mb-native__message" data-mb-message role="status" aria-atomic="true">The receipt will appear when you submit the weight.</p>
+      <p class="mb-native__message" data-mb-message>The receipt will appear when you submit the weight.</p>
     </div>
   </div>
   <noscript>Enable JavaScript to run this demo.</noscript>

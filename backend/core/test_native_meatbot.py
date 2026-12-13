@@ -30,6 +30,7 @@ class NativeMeatbotIntegration(TestCase):
     def setUpTestData(cls):
         call_command("sync_portfolio_registry", verbosity=0)
 
+    @override_settings(PORTFOLIO_PRICEFLOW_ENABLED=False)
     def test_gate_and_rollback_through_real_serve_page(self):
         with override_settings(PORTFOLIO_DEMOS_ENABLED=False):
             prior = {
