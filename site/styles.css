@@ -1120,6 +1120,26 @@ section[id], main[id] { scroll-margin-top: 110px; }
 .catalog-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px 22px; align-items: start; }
 .catalog-grid .catalog-entry { grid-column: auto; border: none; border-radius: 0; background: transparent; }
 .catalog-entry:hover { transform: translateY(-4px); }
+/* Catalog CTA: point to the existing case link without lifting the card. */
+.catalog-section .catalog-entry:hover { transform: none; }
+.catalog-section .catalog-entry a.case-read:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-section .catalog-entry a.case-read > span {
+    transform: translateX(-3px);
+    transition: transform 120ms ease-out;
+  }
+  .catalog-section .catalog-entry a.case-read:focus-visible > span {
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .catalog-section .catalog-entry a.case-read:hover > span {
+    transform: none;
+  }
+}
 .catalog-entry .case-body { padding: 20px 0; }
 .catalog-entry .case-title { font-size: 1.32rem; }
 .catalog-entry .case-media { background: #141a10; }
