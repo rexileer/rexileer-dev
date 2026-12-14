@@ -36,7 +36,7 @@ class EditionTests(TestCase):
                     self.assertContains(response, "<h1", count=1)
                     self.assertNotContains(response, "do-not-propagate")
                     self.assertNotContains(response, "data-event=")
-                    self.assertContains(response, 'href="mailto:rexileer@mail.ru"')
+                    self.assertContains(response, 'href="mailto:grebenkin.d.s.work@gmail.com"')
                     self.assertContains(response, 'href="https://t.me/rexileer"')
                     self.assertContains(response, "data-choose-language=", count=7)
                     self.assertContains(response, 'rel="alternate"', count=5)

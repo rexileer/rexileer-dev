@@ -15,7 +15,7 @@
   <p>New analytics rows do not retain raw IP addresses or User-Agent strings. The server temporarily reads them to filter traffic and uses a daily rotating keyed IP hash to limit request frequency. This is pseudonymous technical data, not fully anonymous analytics; shared networks may share a limit.</p>
   <p>Older page-counter records can contain IP addresses and User-Agent strings. They are excluded from the new summary. Both old and new detailed analytics rows are automatically deleted after 90 days by daily cleanup and at application startup. Access is restricted to authorized administrators.</p>
   <p>The reverse proxy has separate technical access/error logs, which can contain IP addresses, request URLs and browser headers. They are not the acquisition report and have separate server rotation and backup policies. Do not send secrets in URLs. Analytics cleanup does not erase server logs or historical backups.</p>
-  <p>Questions about these data: <a href="mailto:rexileer@mail.ru">rexileer@mail.ru</a>.</p></section>
+  <p>Questions about these data: <a href="mailto:grebenkin.d.s.work@gmail.com">grebenkin.d.s.work@gmail.com</a>.</p></section>
 {% else %}
   <p class="eyebrow">Данные на сайте · обновлено 17 октября 2026</p><h1 class="section-title">Данные и аналитика</h1>
   <p class="section-intro">Я использую небольшие счётчики на своём сервере, чтобы понимать, какие страницы и источники приводят посетителей к услугам. Внешних трекеров, записи экрана и отпечатков браузера нет.</p>
@@ -30,7 +30,7 @@
   <p>В новых записях аналитики не хранятся исходные IP и строки User-Agent. Сервер кратковременно читает их для фильтрации и использует меняющийся раз в сутки HMAC IP для ограничения частоты запросов. Это псевдонимизированные технические данные, а не полностью анонимная аналитика; общий сетевой адрес может иметь общий лимит.</p>
   <p>Старые записи счётчика могут содержать IP и User-Agent. Они не входят в новую сводку. Подробные записи обоих счётчиков, старые и новые, автоматически удаляются после 90 дней при ежедневной очистке и при запуске приложения. Доступ ограничен авторизованными администраторами.</p>
   <p>У reverse proxy есть отдельные технические журналы доступа и ошибок: они могут содержать IP, адреса запросов и заголовки браузера. Это не отчёт привлечения; у них отдельная серверная ротация и правила резервного копирования. Не передавайте секреты в URL. Очистка аналитики не стирает серверные журналы и исторические резервные копии.</p>
-  <p>По вопросам данных: <a href="mailto:rexileer@mail.ru">rexileer@mail.ru</a>.</p></section>
+  <p>По вопросам данных: <a href="mailto:grebenkin.d.s.work@gmail.com">grebenkin.d.s.work@gmail.com</a>.</p></section>
 {% endif %}
 </article>
 {% include 'core/site/includes/contact.html' %}

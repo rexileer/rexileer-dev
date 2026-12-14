@@ -50,7 +50,7 @@ class ServiceBriefTests(TestCase):
                             else "A description is enough to start. Leave out passwords"
                         ),
                     )
-                    self.assertContains(response, 'href="mailto:rexileer@mail.ru"')
+                    self.assertContains(response, 'href="mailto:grebenkin.d.s.work@gmail.com"')
                     self.assertContains(response, 'href="https://t.me/rexileer"')
                     html = response.content.decode()
                     region = html.split('<div class="contact-lead service-brief">', 1)[
