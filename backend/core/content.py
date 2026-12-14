@@ -23,8 +23,8 @@ UI = {
     "home_demo_cta": pair("Попробовать", "Try the demos"),
     "intro_accent": pair("работы.", "work."),
     "intro_copy": pair(
-        "Разрабатываю веб-сервисы, связываю CRM с другими системами и подключаю ИИ к рабочим процессам. С нуля или на базе вашего проекта.",
-        "I build web apps, connect CRMs with other systems and add AI to workflows. From scratch or on top of what you already use.",
+        "Делаю сайты и веб-сервисы целиком, от интерфейса до сервера. Связываю CRM с другими системами и подключаю ИИ.",
+        "I build complete websites and web apps, from the interface to the backend. I connect CRMs with other systems and add AI.",
     ),
     "intro_hint": pair(
         "Расскажите, что сейчас приходится делать вручную.",
@@ -83,8 +83,8 @@ UI = {
         "Web Apps, Automation, CRM & AI | Rexileer",
     ),
     "services_seo": pair(
-        "Разработка на Python — API, Telegram-боты, парсеры и AI | Rexileer",
-        "Python development — APIs, Telegram bots, parsing & AI | Rexileer",
+        "Веб-сервисы, боты и интеграции с CRM и ИИ | Rexileer",
+        "Web apps, bots, CRM & AI integrations | Rexileer",
     ),
     "inquiry_hint": pair(
         "Пришлите задачу и желаемый результат; если проект уже есть — ссылку и описание проблемы. Я уточню вопросы и предложу формат работы и оценки.",
@@ -253,8 +253,8 @@ UI = {
     ),
     "services_title": pair("Разработка под задачу.", "Engineering for your problem."),
     "services_lead": pair(
-        "Python backend, Telegram, сбор данных и AI. Новая система или доработка существующей — начнём с того, что нужно вашему проекту.",
-        "Python backends, Telegram, data collection and AI. Whether you need a new system or help with an existing one, the problem comes first.",
+        "Веб-сервисы, боты, сбор данных и интеграции с CRM и ИИ. С нуля или на базе вашего проекта.",
+        "Web apps, bots, data collection, CRM integrations and AI. I build new systems and improve existing ones.",
     ),
     "not_found": pair("Этой страницы нет.", "This page doesn't exist."),
     "go_home": pair("На главную", "Back home"),
@@ -386,24 +386,120 @@ SERVICES = [
         ),
     },
     {
+        "slug": "website-development",
+        "inquiry": pair(
+            "Расскажите, что посетитель должен сделать на сайте. Если сайт уже есть, пришлите ссылку или обезличенный пример.",
+            "Tell me what visitors should be able to do. If the site already exists, share a link or an anonymized example.",
+        ),
+        "code": "05 / WEB",
+        "icon": "▦",
+        "title": pair("Разработка сайтов", "Website development"),
+        "headline": pair(
+            "Сайты целиком, от дизайна до запуска.",
+            "Complete websites, from design to launch.",
+        ),
+        "summary": pair(
+            "Сайт услуг, каталог или интернет-магазин. От дизайна и мобильной версии до админки, заявок и оплаты.",
+            "Service sites, catalogs and online stores. From design and mobile layouts to admin tools, inquiries and payments.",
+        ),
+        "lead": pair(
+            "Делаю сайты целиком: продумываю страницы, собираю интерфейс для телефона и компьютера, подключаю сервер, админку и интеграции. Берусь и за новые сайты, и за доработку существующих.",
+            "I build the whole website: I plan the pages, create interfaces for mobile and desktop, and build the backend, admin tools and integrations. I also improve existing sites.",
+        ),
+        "problems": pair(
+            [
+                "Нужен сайт услуг, каталог или магазин, а собирать его по частям некому",
+                "На существующем сайте неудобно оставить заявку, найти товар или оформить заказ",
+                "Команде приходится вручную переносить данные или просить разработчика изменить контент",
+            ],
+            [
+                "You need a service site, catalog or store without coordinating several separate builds",
+                "It's hard to send an inquiry, find a product or check out on the current site",
+                "Staff have to copy data manually or ask a developer to update content",
+            ],
+        ),
+        "deliverables": [
+            {
+                "title": pair("Страницы и интерфейс", "Pages and interface"),
+                "text": pair(
+                    "Структура, дизайн и адаптивная вёрстка. Каталог, фильтры, формы или корзина — по задаче.",
+                    "Page structure, design and responsive layouts. Catalogs, filters, forms or carts as needed.",
+                ),
+            },
+            {
+                "title": pair("Сервер и админка", "Backend and admin tools"),
+                "text": pair(
+                    "Данные и API, панель для обновления страниц или каталога и обработки заявок или заказов.",
+                    "Data and APIs, plus admin tools to update pages or products and manage inquiries or orders.",
+                ),
+            },
+            {
+                "title": pair("Интеграции и запуск", "Integrations and launch"),
+                "text": pair(
+                    "Связь с CRM, уведомления или оплата по задаче. Проверка основных сценариев перед запуском.",
+                    "CRM, notifications or payment integration as needed. Key workflows checked before launch.",
+                ),
+            },
+        ],
+        "tags": ["HTML / CSS", "JavaScript", "HTMX", "React", "Django", "REST API"],
+        "projects": ["shopi", "priceflow-ai"],
+        "flow": pair(
+            [
+                "Сценарии и структура",
+                "Дизайн и интерфейс",
+                "Сервер и админка",
+                "Проверка и запуск",
+            ],
+            [
+                "Workflows and structure",
+                "Design and interface",
+                "Backend and admin tools",
+                "Testing and launch",
+            ],
+        ),
+        "faq": [
+            {
+                "q": pair("Обязательно делать сайт с нуля?", "Do I need a new site?"),
+                "a": pair(
+                    "Нет. Можно начать с одной страницы или сценария, например поиска по каталогу или оформления заказа.",
+                    "No. We can start with one page or workflow, such as catalog search or checkout.",
+                ),
+            },
+            {
+                "q": pair(
+                    "Можно запустить сначала простую версию?",
+                    "Can we start with a smaller site?",
+                ),
+                "a": pair(
+                    "Да. Сначала определим основное действие посетителя, а личный кабинет, интеграции и другие функции добавим, если они нужны.",
+                    "Yes. We'll start with the main thing visitors need to do, then add accounts, integrations or other features if needed.",
+                ),
+            },
+        ],
+        "seo": pair(
+            "Разработка сайтов, каталогов и интернет-магазинов | Rexileer",
+            "Website, catalog and online store development | Rexileer",
+        ),
+    },
+    {
         "slug": "telegram-bots",
         "inquiry": pair(
             "Опишите, что пользователь делает в боте, какие оплаты и интеграции нужны. Для доработки добавьте ссылку на бота и проблему; предложу следующий шаг.",
             "Describe what users do in the bot and which payments or integrations are needed. For improvements, include the bot link and issue; I'll suggest the next step.",
         ),
-        "code": "02 / TELEGRAM",
+        "code": "02 / BOTS",
         "icon": "↗",
-        "title": pair("Telegram-боты", "Telegram bots"),
+        "title": pair("Боты и уведомления", "Bots & notifications"),
         "headline": pair(
-            "Бот как часть вашего бизнеса.", "A bot that fits your business."
+            "Боты для заказов и уведомлений.", "Bots for orders and notifications."
         ),
         "summary": pair(
-            "Платежи, подписки, каталоги и рабочие процессы. Бот, backend и админка в одном контуре.",
-            "Payments, subscriptions, catalogs and team workflows. Connected to a backend and an admin interface.",
+            "Заказы, подписки, уведомления и связь с CRM. Telegram, MAX и другие мессенджеры под задачу.",
+            "Orders, subscriptions, notifications and CRM integrations. Telegram, MAX and other messaging platforms on request.",
         ),
         "lead": pair(
-            "Создаю Telegram-сервисы на Aiogram: от клиентского сценария до платежей, базы данных и админки. Дорабатываю существующих ботов и связываю их с CRM/API.",
-            "I build Telegram services with Aiogram, from the user flow to payments, storage and administration. I also extend existing bots and connect them to CRMs and APIs.",
+            "Разрабатываю ботов с оплатой, уведомлениями и интеграциями с CRM. Для Telegram Bot API использую aiogram. Если нужен клиентский API Telegram, использую Telethon. Также берусь за ботов для MAX и других мессенджеров.",
+            "I build bots for payments, notifications and CRM integrations. I use aiogram with the Telegram Bot API and Telethon when a project needs Telegram’s client API. I also build bots for MAX and other messaging platforms on request.",
         ),
         "problems": pair(
             [
@@ -442,8 +538,9 @@ SERVICES = [
         ],
         "tags": [
             "Python",
-            "Aiogram",
+            "aiogram",
             "Telegram Bot API",
+            "Telethon",
             "Django",
             "FastAPI",
             "PostgreSQL",
@@ -457,10 +554,10 @@ SERVICES = [
             "hr-corporate-platform",
         ],
         "flow": [
-            "Telegram",
-            "Aiogram / states",
-            "Backend + database",
-            "Payments / CRM",
+            pair("Мессенджер", "Messaging platform"),
+            pair("Сценарии бота", "Bot workflows"),
+            pair("Backend и база данных", "Backend & database"),
+            pair("Платежи, CRM и уведомления", "Payments, CRM & notifications"),
         ],
         "faq": [
             {
@@ -491,8 +588,8 @@ SERVICES = [
             },
         ],
         "seo": pair(
-            "Разработка Telegram-ботов — Aiogram, платежи и CRM | Rexileer",
-            "Telegram bot development — Aiogram, payments & CRM | Rexileer",
+            "Боты для Telegram и MAX, уведомления и интеграции | Rexileer",
+            "Telegram & MAX bots, notifications and integrations | Rexileer",
         ),
     },
     {

@@ -35,7 +35,7 @@ def present_project(project, lang):
             "telegram-bots": "telegram",
             "parsers-automation": "parsing",
             "ai-rag": "ai",
-        }[service["slug"]]
+        }.get(service["slug"])
         in categories
     ]
     media_lookup = {
